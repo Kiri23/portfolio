@@ -88,12 +88,15 @@
 }
 .perfil-personal summary::-webkit-details-marker { display: none; }
 .perfil-personal summary::after {
-	content: '+';
+	content: '';
+	flex: 0 0 1em;
+	height: 1em;
 	color: var(--acento);
-	font-size: 1.4em;
-	font-weight: normal;
+	background:
+		linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+		linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
 }
-.perfil-personal details[open] summary::after { content: '−'; }
+.perfil-personal details[open] summary::after { background-size: 100% 2px, 0 0; }
 .perfil-personal summary small { font-size: .76em; margin-bottom: .25em; }
 .perfil-personal details p { margin-top: .75em; }
 .perfil-personal .cierre { background: #1f2b2b; color: white; }
