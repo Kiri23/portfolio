@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pregúntale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Layout: portrait dissolves into a ground of its own grey; the résumé answers questions on top of it. */
+:root{color-scheme:light;--grey:#606566;--steel:#d5dbe0;--ink:#0c0e10;--red:#d9200f;--white:#fff;--soft:#4a535b;--out:cubic-bezier(.23,1,.32,1);--g:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{line-height:1;text-wrap:balance;font-stretch:118%;font-weight:750;letter-spacing:-.025em}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero{background:var(--grey);color:#fff;position:relative;overflow:hidden}
+.hero img{position:absolute;right:0;bottom:0;height:100%;width:54%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+nav{position:relative;display:flex;gap:26px;padding:26px var(--g);font-weight:600}nav a{text-decoration:none}
+.say{position:relative;padding:clamp(28px,4vw,56px) var(--g) clamp(40px,5vw,72px);width:min(64%,900px)}
+h1{font-size:clamp(42px,6.6vw,92px)}.say>p{margin-top:20px;font-size:21px;max-width:25em}
+.ask{background:var(--red);color:#fff;padding:clamp(32px,4vw,56px) var(--g);display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+.ask h2{font-size:clamp(28px,3.3vw,46px)}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips button{background:transparent;border:2px solid #fff;border-radius:6px;padding:8px 15px;font-weight:600;min-height:44px;transition:background-color .15s ease,color .15s ease,transform .16s var(--out)}.chips button:active{transform:scale(.97)}.chips [aria-pressed=true]{background:#fff;color:var(--red)}
+#ans{list-style:none;display:grid;gap:20px;align-content:start;min-height:290px}#ans b{display:block;font-size:23px;font-stretch:112%;line-height:1.2}
+#ans li{transition:opacity .22s var(--out),transform .22s var(--out)}@starting-style{#ans li{opacity:0;transform:translateY(8px)}}
+.b{padding:clamp(52px,7vw,104px) var(--g)}h2.big{font-size:clamp(34px,5vw,68px)}
+.rut{background:var(--steel);display:grid;grid-template-columns:1fr 1.1fr;gap:40px 72px;align-items:center}.rut img{width:100%;border-radius:10px;display:block}.rut p{margin-top:18px;max-width:32em}
+.btn{display:inline-block;margin-top:26px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;padding:13px 22px;border-radius:6px;transition:transform .16s var(--out)}.btn:active{transform:scale(.97)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:48px 80px}.two h3{font-size:32px;margin-bottom:14px}.two .t{color:var(--soft);margin-top:12px}
+.x{background:var(--ink);color:#fff}.x article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 64px;margin-top:48px}.x h3{font-size:clamp(26px,3vw,40px)}.x span{display:block;color:#b9c2c9;margin-top:8px}.x p{max-width:36em;font-size:20px;color:#e3e7ea}
+.end .mail{display:block;font-size:clamp(17px,4vw,52px);font-stretch:112%;font-weight:700;margin:24px 0;overflow-wrap:anywhere}.end div{display:flex;gap:28px;flex-wrap:wrap;font-weight:600}
+@media(max-width:760px){.hero img{position:relative;width:100%;height:330px;display:block;object-position:50% 12%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.hero{display:flex;flex-direction:column}.hero nav{order:-2;gap:20px;font-size:16px;padding-block:18px}.hero img{order:-1}.say{width:auto;padding-top:0;margin-top:-34px}.ask,.rut,.two,.x article{grid-template-columns:1fr}#ans{min-height:270px}}
+@media(prefers-reduced-motion:reduce){*{transition-property:opacity,background-color,color!important}@starting-style{#ans li{transform:none}}}
+</style></head><body>
+<header class="hero"><img src="img/christian.jpg" alt="Christian Nogueras"><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#">Résumé</a><a href="#contact">Contact</a></nav><div class="say"><h1>Christian Nogueras</h1><p>Full-stack software engineer in Puerto Rico. React and TypeScript in front, Python, Node and .NET behind, and tools for AI agents.</p></div></header>
+<main><section class="ask"><div><h2>Where have you used <span id="q">React</span>?</h2><div class="chips" id="chips"></div></div><ul id="ans" aria-live="polite"></ul></section>
+<section class="b rut" id="work"><div><h2 class="big">Rutero</h2><p>Give it a list of Puerto Rico addresses or a photo of an invoice. It groups deliveries by town and gives drivers directions to each stop.</p><p>The hard part was getting a reliable point from an address that follows no standard format.</p><a class="btn" href="https://rutero.kiri231.com">Try Rutero</a></div><img src="img/rutero.png" alt="Rutero screen with a 12-stop route ordered by town"></section>
+<section class="b two"><div><h3>AI assistant for forms</h3><p>A team asks an assistant to create a form and decide who reviews each request, inside the software they already use. A benchmark scores every prompt version, more than 30 experiments in all.</p><p class="t">C#, .NET, MCP, Python, Playwright. Built at Akcelita.</p></div><div><h3>myContacts</h3><p>Imports a contact list, lets you edit it and exports XML that validates against the client’s XSD. <a href="https://mycontacts.kiri231.com">Open the demo</a></p><p class="t">Angular, TypeScript, ASP.NET Core, SQL Server, Docker.</p></div></section>
+<section class="b x" id="experience"><h2 class="big">Experience</h2>
+<article><h3>Akcelita<span>2024 to 2026</span></h3><p>Built an MCP server that lets AI agents create forms and workflows, and the benchmark that tests its prompts.</p></article>
+<article><h3>Company Sage<span>2023 to 2024</span></h3><p>Moved a business-formation platform from Django and Vue to NestJS and Next.js while customers kept using it.</p></article>
+<article><h3>Snappt (Optic Power)<span>2019 to 2023</span></h3><p>Built fraud detection for rental documents that grew from 0 to 2,500 daily users. Learned Elixir on the job.</p></article></section></main>
+<footer class="b end" id="contact"><h2 class="big">Ask me the rest.</h2><a class="mail" href="mailto:christiannogueras94@gmail.com">christiannogueras94@gmail.com</a><div><a href="#">Résumé (PDF)</a><a href="https://www.linkedin.com/in/christian-nogueras">LinkedIn</a><a href="https://github.com/Kiri23">GitHub</a></div></footer>
+<script>
+const A='Akcelita',S='Company Sage',N='Snappt',R='Rutero',M='myContacts';
+const D={React:[[A,'Visual builders for actions and forms.'],[S,'Rebuilt the front end in Next.js.'],[N,'Front end for the tenant-screening platform.']],
+Python:[[A,'The benchmark that scores prompt versions.'],[R,'Cleans up and geocodes delivery addresses.']],
+'Node.js':[[A,'Part of the workflow platform.'],[S,'NestJS API and a pipeline for millions of records.'],[N,'Image processing that detects altered documents.']],
+'C# and .NET':[[A,'The MCP server for forms and workflows.'],[M,'ASP.NET Core API on SQL Server.']],
+TypeScript:[[M,'Angular front end.']],
+AWS:[[S,'Hosting for the platform.'],[N,'Moved services to EC2 and Fargate. Operating costs fell 50%.']],
+'AI agents':[[A,'An MCP server that lets an agent ask the platform what it can do.']],
+Elixir:[[N,'Learned it on the job and moved API endpoints from Node.js.']]};
+const c=document.getElementById('chips'),a=document.getElementById('ans'),q=document.getElementById('q');
+function show(k){q.textContent=k;a.replaceChildren(...D[k].map(([w,t])=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=w;l.append(b,t);return l}));for(const b of c.children)b.setAttribute('aria-pressed',b.textContent===k)}
+for(const k in D){const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>show(k);c.append(b)}show('React');
+</script></body></html>

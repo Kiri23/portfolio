@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one guide sign on two posts, then the road underneath it. */
+:root{color-scheme:light;--sign:#00663f;--sky:#b9dcec;--road:#2c2f31;--line:#f7c600;--white:#fff;--ink:#15211b;--soft:#46554d;--out:cubic-bezier(.23,1,.32,1);--g:max(20px,6vw)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}h1,h2,h3{line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.015em}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.sky{background:var(--sky);padding:clamp(28px,5vw,64px) var(--g) 0}
+.sign{max-width:1120px;margin:auto;position:relative;z-index:1}
+.tab{width:max-content;margin-left:auto;margin-right:28px;background:var(--sign);color:#fff;border:3px solid #fff;border-bottom:0;border-radius:12px 12px 0 0;padding:9px 20px 5px;font-weight:700;box-shadow:0 0 0 5px var(--sign)}
+.panel{position:relative;background:var(--sign);color:#fff;border:4px solid #fff;border-radius:20px;box-shadow:0 0 0 6px var(--sign);padding:clamp(24px,4.4vw,56px);display:grid;grid-template-columns:1.5fr 1fr;gap:36px 56px;align-items:end}
+h1{font-size:clamp(44px,8vw,96px)}.panel p{font-size:clamp(20px,2.3vw,27px);line-height:1.3;margin-top:18px;max-width:24em}
+.dest{list-style:none;font-size:clamp(23px,2.6vw,32px);font-weight:700}.dest a{display:flex;justify-content:space-between;align-items:center;gap:20px;text-decoration:none;padding:11px 0}
+.dest svg{width:34px;flex:none;transition:transform .2s var(--out)}
+.posts{max-width:1120px;margin:auto;height:clamp(56px,8vw,110px);display:flex;justify-content:space-between;padding:0 12%}.posts i{width:18px;background:#8b979c}
+.road{background:var(--road);color:#fff;padding:clamp(48px,7vw,96px) var(--g)}.in{max-width:1120px;margin:auto}
+h2{font-size:clamp(32px,4.6vw,54px)}
+.rut{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:start}.rut p{margin-top:16px;color:#dfe4e2;max-width:34em}
+.demo{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.demo label{font-weight:600}.demo input{width:100%;margin-top:8px;font:600 20px Overpass,sans-serif;padding:13px 14px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.res{display:flex;gap:18px;align-items:center;margin-top:24px;min-height:120px;flex-wrap:wrap}
+.shield{width:104px;height:104px;border-radius:50%;background:#fff;border:7px solid #111;display:grid;place-items:center;font-weight:800;font-size:38px;line-height:1;padding-top:5px}
+.km{background:var(--sign);color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--sign);border-radius:6px;padding:10px 14px 4px;text-align:center;font-weight:700;line-height:1.1}.km b{display:block;font-size:30px}
+.town{font-size:32px;font-weight:800}.res>*{transition:transform .25s var(--out),opacity .25s var(--out)}@starting-style{.res>*{opacity:0;transform:translateX(-14px)}}
+.demo small{display:block;color:var(--soft);font-size:15px;margin-top:12px}
+.btn{display:inline-block;margin-top:24px;background:var(--line);color:#15211b;font-weight:700;text-decoration:none;padding:14px 22px 11px;border-radius:8px;transition:transform .16s var(--out)}.btn:active{transform:scale(.97)}
+.work{padding:clamp(48px,7vw,96px) var(--g)}.work article{display:grid;grid-template-columns:5fr 7fr;gap:8px 56px;margin-top:40px}.work h3{font-size:28px}.work p{max-width:36em}.work .t{color:var(--soft);margin-top:8px}
+.exp ol{list-style:none;margin:44px 0 0;padding:0;background:repeating-linear-gradient(var(--line) 0 34px,transparent 34px 62px) 64px 0/7px 100% no-repeat}
+.exp li{display:grid;grid-template-columns:136px 1fr;gap:32px;padding-bottom:52px}.exp li:last-child{padding-bottom:0}.exp .km{align-self:start;background:var(--sign);font-size:17px}.exp .km b{font-size:25px}
+.exp h3{font-size:30px}.exp p{color:#dfe4e2;margin-top:10px;max-width:38em}
+.end{background:var(--line);padding:clamp(48px,7vw,88px) var(--g)}.end .mail{display:block;font-size:clamp(21px,3.8vw,42px);font-weight:700;margin:20px 0 16px;overflow-wrap:anywhere}.end .in>div{display:flex;gap:12px 28px;flex-wrap:wrap;font-weight:600}
+@media(hover:hover) and (pointer:fine){.dest a:hover svg{transform:translateY(5px)}}
+@media(max-width:760px){.panel,.rut,.work article{grid-template-columns:1fr}.exp ol{background-position:43px 0}.exp li{grid-template-columns:94px 1fr;gap:20px}.exp .km{padding-inline:6px;font-size:14px}.exp .km b{font-size:20px}.exp h3{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition-property:opacity!important}@starting-style{.res>*{transform:none}}}
+</style></head><body>
+<header class="sky"><div class="sign"><div class="tab">Toa Alta, Puerto Rico</div><div class="panel"><div><h1>Christian Nogueras</h1><p>Full-stack software engineer. I build React front ends, the APIs behind them, and tools that AI agents can use.</p></div>
+<ul class="dest"><li><a href="#work">Work <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5"><path d="M17 3v26M6 18l11 11 11-11"/></svg></a></li><li><a href="#experience">Experience <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5"><path d="M17 3v26M6 18l11 11 11-11"/></svg></a></li><li><a href="#contact">Résumé and contact <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="5"><path d="M17 3v26M6 18l11 11 11-11"/></svg></a></li></ul></div></div><div class="posts"><i></i><i></i></div></header>
+<main><section class="road" id="work"><div class="in rut"><div><h2>Rutero reads Puerto Rico addresses</h2><p>Addresses here often name a road and a kilometer instead of a street and a number. Regular geocoders drop those stops in the wrong place.</p><p>Rutero cleans them up, finds the coordinates with ArcGIS and orders deliveries by town.</p><a class="btn" href="https://rutero.kiri231.com">Try Rutero</a></div>
+<div class="demo"><label for="dir">Address</label><input id="dir" value="Carr. 159 Km. 0.7, Morovis" autocomplete="off"><div class="res" id="res" aria-live="polite"><div class="shield">159</div><div class="km">KM<b>0.7</b></div><div class="town">Morovis</div></div><small>Change the road, kilometer or town. This sample only splits the text. Rutero also finds the coordinates.</small></div></div></section>
+<section class="work"><div class="in"><h2>More work</h2>
+<article><h3>AI assistant for forms</h3><div><p>A team asks an assistant to create a form and decide who reviews each request, inside the software they already use. The agent asks the system what exists, then builds with it.</p><p class="t">C#, .NET, MCP, Python, Playwright. Built at Akcelita.</p></div></article>
+<article><h3>myContacts</h3><div><p>Moves contacts between two programs: imports a CSV, lets you edit the list, and exports XML that validates against the client’s XSD. Covered by 32 end-to-end tests. <a href="https://mycontacts.kiri231.com">Open the demo</a></p><p class="t">Angular, TypeScript, ASP.NET Core, SQL Server, Docker.</p></div></article>
+<article><h3>kiri-design</h3><div><p>The CSS tokens and components my apps share, with notes on when to use each one. <a href="https://design.kiri231.com/taller.html">Open the workshop</a></p><p class="t">CSS and HTML, no build step.</p></div></article></div></section>
+<section class="road exp" id="experience"><div class="in"><h2>The road so far</h2><ol>
+<li><div class="km">2024<b>2026</b></div><div><h3>Akcelita</h3><p>Built an MCP server that lets AI agents create forms and workflows on an existing platform, and a benchmark that scores each prompt version. More than 30 experiments.</p></div></li>
+<li><div class="km">2023<b>2024</b></div><div><h3>Company Sage</h3><p>Moved a business-formation platform from Django and Vue to NestJS and Next.js while customers kept using it.</p></div></li>
+<li><div class="km">2019<b>2023</b></div><div><h3>Snappt (Optic Power)</h3><p>Built fraud detection for rental documents that grew from 0 to 2,500 daily users. Learned Elixir on the job and moved API endpoints to it.</p></div></li></ol></div></section></main>
+<footer class="end" id="contact"><div class="in"><h2>Hiring? Write to me.</h2><a class="mail" href="mailto:christiannogueras94@gmail.com">christiannogueras94@gmail.com</a><div><a href="#">Résumé (PDF)</a><a href="https://www.linkedin.com/in/christian-nogueras">LinkedIn</a><a href="https://github.com/Kiri23">GitHub</a></div></div></footer>
+<script>
+const i=document.getElementById('dir'),r=document.getElementById('res');
+i.oninput=()=>{const v=i.value,c=v.match(/(?:carr|pr|ruta)[.\s-]*(\d{1,4})/i),k=v.match(/km[.\s]*(\d+(?:\.\d+)?)/i),t=v.includes(',')&&v.split(',').pop().trim();r.replaceChildren();
+const add=(cl,txt,b)=>{const e=document.createElement('div');e.className=cl;e.textContent=txt;if(b){const x=document.createElement('b');x.textContent=b;e.append(x)}r.append(e)};
+if(c)add('shield',c[1]);if(k)add('km','KM',k[1]);if(t)add('town',t);if(!c&&!k&&!t)r.textContent='No road, kilometer or town found yet.'}
+</script></body></html>

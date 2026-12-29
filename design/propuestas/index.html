@@ -1,0 +1,18 @@
+<title>Portfolio, tres direcciones</title>
+<style>
+/* Layout: three proposals stacked, each a capture beside its case. */
+:root{--bg:#fff;--fg:#14181c;--soft:#535d66;--edge:#cfd6dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--fg:#eef1f3;--soft:#aab4bc;--edge:#3a434a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15181b;--fg:#eef1f3;--soft:#aab4bc;--edge:#3a434a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;text-wrap:balance}h2{font-size:26px;line-height:1.2}
+header{display:grid;gap:12px;max-width:42em}section{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:start}section>*{min-width:0}section div{display:grid;gap:12px}
+img{display:block;width:100%;border:1px solid var(--edge);border-radius:8px}.s{color:var(--soft)}
+.go{justify-self:start;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:7px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:720px){section{grid-template-columns:1fr}}
+</style>
+<main><header><h1>Tres direcciones para el portfolio</h1><p>Son mockups para elegir. El sitio en producción sigue igual. Los datos salen de tu resumé y de los proyectos del repo.</p></header>
+<section><a href="a-ruta.html"><img src="capturas/a-inicio.jpg" alt="Propuesta A: letrero verde de carretera con el nombre de Christian"></a><div><h2>A. Ruta</h2><p>Un letrero de carretera de Puerto Rico presenta tu nombre. La tipografía viene de la que usan los letreros reales.</p><p>Rutero se prueba en la misma página: escribes una dirección y sale el escudo de la carretera.</p><p class="s">Riesgo: el tema puede pesar más que tu trabajo con IA.</p><a class="go" href="a-ruta.html">Abrir la propuesta A</a></div></section>
+<section><a href="b-entra-sale.html"><img src="capturas/b-inicio.jpg" alt="Propuesta B: página partida en gris y azul"></a><div><h2>B. Entra y sale</h2><p>La página va partida en dos. A la izquierda está el dato desordenado, a la derecha lo que hace tu software con él.</p><p>Cada proyecto se entiende mirando el ejemplo, sin leer el párrafo.</p><p class="s">Riesgo: en el teléfono las mitades se apilan y pierde fuerza. Tu cara sale al final.</p><a class="go" href="b-entra-sale.html">Abrir la propuesta B</a></div></section>
+<section><a href="c-preguntale.html"><img src="capturas/c-inicio.jpg" alt="Propuesta C: retrato grande y buscador de tecnologías sobre rojo"></a><div><h2>C. Pregúntale</h2><p>Tu retrato abre la página. Debajo, el reclutador toca una tecnología y ve dónde la usaste.</p><p>Conserva el rojo y los grises que ya tiene tu sitio.</p><p class="s">Riesgo: depende de la foto, y el issue de la foto profesional sigue abierto.</p><a class="go" href="c-preguntale.html">Abrir la propuesta C</a></div></section></main>

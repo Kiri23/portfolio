@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entra y sale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Courier+Prime&display=swap">
+<style>
+/* Layout: one seam down the page. Raw input sits left of it, finished output right. */
+:root{color-scheme:light;--raw:#dfe3e8;--rawink:#39424d;--done:#1339c9;--pale:#d5defd;--white:#fff;--ink:#0d1530;--out:cubic-bezier(.23,1,.32,1);--g:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,dl,dd,pre,ul{margin:0;padding:0}h1,h2,h3{text-wrap:balance;line-height:1.04;font-weight:800;letter-spacing:-.03em}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
+.split{display:grid;grid-template-columns:1fr 1fr}.l{background:var(--raw);color:var(--rawink)}.r{background:var(--done);color:#fff}
+.split>*{padding:clamp(28px,4.4vw,64px) var(--g)}
+.top>*{padding-block:26px}.top .l{font-weight:700;color:var(--ink)}.top nav{display:flex;gap:26px;flex-wrap:wrap}.top nav a{text-decoration:none;font-weight:500}
+.hero>*{padding-top:clamp(36px,6vw,90px);padding-bottom:clamp(40px,6vw,90px)}
+h1{font-size:clamp(46px,7.4vw,104px)}.hero .l{text-align:right;color:var(--ink)}.hero .l,.hero .r{padding-inline:clamp(20px,2.2vw,34px)}
+.hero .l p{margin:32px 0 0 auto;max-width:25em;font-size:20px;color:var(--rawink)}.hero .r p{margin-top:32px;max-width:25em;font-size:20px;color:var(--pale)}
+.btn{display:inline-block;margin-top:28px;background:#fff;color:var(--done);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;transition:transform .16s var(--out)}.btn:active{transform:scale(.97)}
+.case{padding:clamp(48px,6vw,84px) var(--g) 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px 0}.case h2{font-size:clamp(32px,4.4vw,58px);padding-right:32px}.case p{max-width:36em}.case div{padding-left:var(--g)}.case .t{color:#55607a;margin-top:10px}
+.pair>*{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+pre,.say{font:400 clamp(15px,1.5vw,19px)/1.7 "Courier Prime",Courier,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.stops{list-style:none;display:grid;gap:18px}.stops h3{font-size:24px;letter-spacing:-.01em}.stops li p{color:var(--pale)}
+.form{background:#fff;color:var(--ink);border-radius:14px;padding:24px;max-width:440px;width:100%}.form b{font-size:21px}.form dl{margin:14px 0 18px;display:grid;gap:10px}.form dt{font-size:15px;color:#55607a}.form dd{border:1.5px solid #aeb9d8;border-radius:7px;padding:8px 11px}.flow{font-weight:700;color:var(--done)}
+.r>*{animation:in .7s var(--out)}@keyframes in{from{clip-path:inset(0 100% 0 0);transform:translateX(-18px)}}
+.exp{padding:clamp(56px,7vw,100px) var(--g)}.exp>h2{font-size:clamp(32px,4.4vw,58px);margin-bottom:20px}.exp article{display:grid;grid-template-columns:1fr 1fr;padding:26px 0}.exp h3{font-size:29px}.exp span{color:#55607a}.exp article p{padding-left:var(--g);max-width:40em}
+.end .l{display:flex;gap:26px;align-items:center}.end img{width:clamp(96px,13vw,180px);border-radius:14px}.end h2{font-size:clamp(28px,3.6vw,46px);color:var(--ink)}.end .mail{font-size:clamp(19px,2.2vw,29px);font-weight:700;overflow-wrap:anywhere}.end .r div{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){.split,.case,.exp article{grid-template-columns:1fr}.hero .l{text-align:left;padding-bottom:22px}.hero .l p{margin-left:0}.hero .r{padding-top:22px}.top .l{padding-bottom:16px}.top .r{padding-block:14px;gap:20px;font-size:16px;flex-wrap:nowrap}.split>*{padding-inline:20px!important}.case div,.exp article p{padding-left:0}.pair>*{min-height:0}.exp article{gap:8px}}
+@media(prefers-reduced-motion:reduce){.r>*{animation-name:fade}@keyframes fade{from{opacity:0}}}
+</style></head><body>
+<header><div class="split top"><div class="l">Christian Nogueras</div><nav class="r"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#">Résumé</a><a href="#contact">Contact</a></nav></div>
+<div class="split hero"><div class="l"><h1>Messy data goes in.</h1><p>Addresses without street numbers, altered PDFs, a request typed in plain words.</p></div><div class="r"><h1>Working software comes out.</h1><p>I’m a full-stack engineer in Puerto Rico. I build the React front end, the API and the AI tooling in between.</p><a class="btn" href="#work">See three examples</a></div></div></header>
+<main id="work">
+<section><div class="case"><h2>Rutero</h2><div><p>Regular geocoders misplace Puerto Rico addresses. Rutero cleans them up, geocodes them with ArcGIS and orders the stops by town.</p><p class="t">Python, JavaScript, ArcGIS. <a href="https://rutero.kiri231.com">Try the demo</a></p></div></div>
+<div class="split pair"><div class="l"><pre>carr 159 km 0.7 morovis
+Carr. 2 Km 39.5, Vega Baja
+CARR 155 KM. 46.2 MOROVIS</pre></div><div class="r"><ul class="stops"><li><h3>Vega Baja</h3><p>Carr. 2, km 39.5</p></li><li><h3>Morovis</h3><p>Carr. 155, km 46.2</p><p>Carr. 159, km 0.7</p></li></ul></div></div></section>
+<section><div class="case"><h2>AI assistant for forms</h2><div><p>The agent asks the platform what it can do, then builds the form and its review steps. I scored each prompt version with a benchmark, more than 30 experiments in all.</p><p class="t">C#, .NET, MCP, Python, Playwright. Built at Akcelita.</p></div></div>
+<div class="split pair"><div class="l"><p class="say">“Make a time off form. The manager reviews it first, then HR.”</p></div><div class="r"><div class="form"><b>Time off request</b><dl><div><dt>Employee</dt><dd>Name</dd></div><div><dt>Dates</dt><dd>From, to</dd></div></dl><p class="flow">Manager, then HR</p></div></div></div></section>
+<section><div class="case"><h2>myContacts</h2><div><p>A client had to move contacts between two programs. The app imports the list, lets you edit it and exports XML that validates against their XSD. 32 end-to-end tests cover it.</p><p class="t">Angular, TypeScript, ASP.NET Core, SQL Server, Docker. <a href="https://mycontacts.kiri231.com">Try the demo</a></p></div></div>
+<div class="split pair"><div class="l"><pre>name,email
+Ana Sample,ana@example.com</pre></div><div class="r"><pre>&lt;contact&gt;
+  &lt;name&gt;Ana Sample&lt;/name&gt;
+  &lt;email&gt;ana@example.com&lt;/email&gt;
+&lt;/contact&gt;</pre></div></div><p style="padding:14px var(--g);color:#55607a;font-size:15px">Examples on this page use sample data.</p></section>
+<section class="exp" id="experience"><h2>Experience</h2>
+<article><h3>Akcelita <br><span>2024 to 2026</span></h3><p>Built an MCP server that lets AI agents create forms and workflows, and the benchmark that tests its prompts.</p></article>
+<article><h3>Company Sage <br><span>2023 to 2024</span></h3><p>Moved a business-formation platform from Django and Vue to NestJS and Next.js while customers kept using it. Built a Node.js pipeline that processes millions of records.</p></article>
+<article><h3>Snappt (Optic Power) <br><span>2019 to 2023</span></h3><p>Built fraud detection for rental documents that grew from 0 to 2,500 daily users. Learned Elixir on the job and moved API endpoints to it.</p></article></section></main>
+<footer class="split end" id="contact"><div class="l"><img src="img/christian.jpg" alt="Christian Nogueras"><h2>Tell me what your team is building.</h2></div><div class="r"><a class="mail" href="mailto:christiannogueras94@gmail.com">christiannogueras94@gmail.com</a><div><a href="#">Résumé (PDF)</a><a href="https://www.linkedin.com/in/christian-nogueras">LinkedIn</a><a href="https://github.com/Kiri23">GitHub</a></div></div></footer>
+</body></html>
