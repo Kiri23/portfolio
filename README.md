@@ -6,7 +6,9 @@ Cada página tiene dos rutas estáticas, una por idioma. Las parejas están en `
 
 Cada proyecto de `docs/projects/` comparte enlaces, imagen y tecnologías. Añade la traducción de los metadatos en `es` y los apartados «Problema», «Solución» y «Reto» junto a sus versiones en inglés.
 
-El diseño gris, negro y rojo del HTML de servicios se comparte desde `src/lib/portfolio.css`. Cada pestaña muestra su parte del contenido desde `src/lib/sections/`.
+Para destacar un proyecto en la portada, añade `home_title` en inglés y dentro de `es`. La portada respeta `order` y usa la primera demo disponible o el enlace al código. Las fichas con imagen ocupan la fila completa.
+
+La portada usa `src/lib/inicio.css` y los estilos comunes viven en `src/lib/portfolio.css`. Cada pestaña muestra su parte del contenido desde `src/lib/sections/`.
 
 ## Desarrollo local
 

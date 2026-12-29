@@ -1,5 +1,6 @@
 ---
 name: "myContacts"
+home_title: "Fix a contact list"
 order: 3
 oneliner: "A client needed to move contacts between two programs. I built an app to import the list, manage it and save it in the format the other program needs."
 stack: [Angular, TypeScript, ASP.NET Core, .NET 10, Entity Framework Core, SQL Server, Docker]
@@ -7,6 +8,7 @@ code: private
 links:
   - { label: Demo, url: https://mycontacts.kiri231.com }
 es:
+  home_title: "Corregir una lista de contactos"
   oneliner: "Un cliente necesitaba pasar sus contactos de un programa a otro. Creé una aplicación para importar la lista, editarla y guardarla en el formato que pide el otro programa."
 ---
 
