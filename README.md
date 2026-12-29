@@ -4,9 +4,7 @@ Portafolio personal de Christian Nogueras, construido con SvelteKit y `adapter-s
 
 Cada página tiene dos rutas estáticas, una por idioma. Las parejas están en `src/lib/pages.js`. El selector conserva la sección activa. El texto vive en los componentes de Svelte.
 
-Cada proyecto de `docs/projects/` comparte enlaces, imagen y tecnologías. Añade la traducción de los metadatos en `es` y los apartados «Problema», «Solución» y «Reto» junto a sus versiones en inglés.
-
-Para destacar un proyecto en la portada, añade `home_title` en inglés y dentro de `es`. La portada respeta `order` y usa la primera demo disponible o el enlace al código. Las fichas con imagen ocupan la fila completa.
+Cada proyecto es una ficha en `docs/projects/` y una captura en `static/img/projects/`. Los pasos para agregar uno están en [docs/agregar-un-proyecto.md](docs/agregar-un-proyecto.md). `npm run proyectos` revisa las fichas y también corre antes de cada build.
 
 La portada usa `src/lib/inicio.css` y los estilos comunes viven en `src/lib/portfolio.css`. Cada pestaña muestra su parte del contenido desde `src/lib/sections/`.
 

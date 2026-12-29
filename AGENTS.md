@@ -1,5 +1,9 @@
 # Portfolio de Christian Nogueras
 
+**Para agregar, cambiar o ampliar un proyecto**, sigue
+[docs/agregar-un-proyecto.md](docs/agregar-un-proyecto.md). El diseño de la
+página ya está aprobado: solo se escriben fichas y capturas.
+
 ## Antes de diseñar o escribir
 
 El objetivo es que quien visite la página quiera conocer o contratar a Christian

@@ -1,0 +1,92 @@
+# Agregar o ampliar un proyecto
+
+Un proyecto son dos archivos con el mismo nombre. No hace falta tocar Svelte ni CSS.
+
+| Archivo | Qué es |
+|---|---|
+| `docs/projects/<slug>.md` | La ficha, en inglés y español |
+| `static/img/projects/<slug>.webp` | Una captura del proyecto funcionando |
+
+La página `/proyectos` (y `/work` en inglés) se arma con esas fichas. Usa [rutero.md](projects/rutero.md) como ejemplo.
+
+## 1. Reúne los hechos
+
+Lee el README del repo y abre la demo. Cada dato de la ficha tiene que salir de ahí o de algo que Christian confirmó. Si es trabajo para un cliente o de un equipo, comprueba qué hizo él y qué se puede mostrar en público.
+
+Responde esto antes de escribir:
+
+- ¿A quién le pasaba el problema y qué le pasaba?
+- ¿Qué puede hacer esa persona ahora?
+- ¿Qué pantalla lo enseña sin explicación?
+
+## 2. Captura la pantalla
+
+```sh
+node scripts/capturar-proyecto.mjs <slug> <url> --pasos scripts/capturas/<slug>.js
+```
+
+`--pasos` es el JavaScript que lleva la página hasta la pantalla que elegiste. Guárdalo para poder repetir la captura cuando el proyecto cambie. Si la primera pantalla ya sirve, quita la opción. Para una app angosta, añade `--ancho 640`. El comando usa `chromium-browser`; si el tuyo tiene otro nombre, ponlo en la variable `CHROMIUM`.
+
+Abre la imagen y mírala. Tiene que cumplir todo esto:
+
+- Es el proyecto real con datos cargados. No sirve una pantalla de inicio de sesión, una vacía ni un dibujo hecho para la ocasión.
+- No muestra nombres, teléfonos, correos ni direcciones de personas reales.
+- Se entiende en un celular, a unos 340 px de ancho.
+
+Si no hay una pantalla que cumpla, deja la ficha con `draft: true`. No sale en el sitio hasta que tenga captura.
+
+## 3. Escribe la ficha
+
+```yaml
+---
+name: Rutero
+kind: personal            # personal, client o team
+order: 1                  # posición en la página, sin repetir
+home: true                # opcional: también sale en la portada
+draft: true               # opcional: no se publica
+demo: https://…           # opcional
+code: https://…           # opcional, solo si el repo es público
+stack: [Python, ArcGIS]
+title: "…"                # inglés
+summary: "…"
+image_alt: "…"
+caption: "…"
+note: "…"                 # opcional
+es:
+  title: "…"
+  summary: "…"
+  image_alt: "…"
+  caption: "…"
+  note: "…"
+---
+
+## How I built it
+
+…
+
+## Cómo lo hice
+
+…
+```
+
+- **`title`**: lo que la persona logra. «Organizar una ruta de entregas en Puerto Rico», no «Optimizador de rutas con ArcGIS».
+- **`summary`**: el problema con un ejemplo concreto y lo que Christian creó. En primera persona, sin tecnologías, 260 caracteres como máximo.
+- **`image_alt`**: lo que se ve en la captura, para quien no puede verla.
+- **`caption`**: qué pantalla es y si los datos son de muestra.
+- **`note`**: algo que sorprendería a quien abra la demo.
+- **Cómo lo hice**: aquí sí van las tecnologías y las decisiones, en uno a tres párrafos.
+
+El español es de Puerto Rico, con «tú».
+
+## 4. Comprueba
+
+```sh
+npm ci               # solo la primera vez
+npm run proyectos    # dice qué le falta a cada ficha
+npm run build
+node scripts/revisar-paginas.mjs <carpeta> /proyectos /work
+```
+
+`npm run build` se detiene si una ficha publicada está incompleta. El último comando prueba cuatro anchos en claro y en oscuro, y deja las capturas en `<carpeta>`, que ya tiene que existir. Míralas.
+
+Abre un PR y muéstrale a Christian la captura y el texto. El merge a `master` publica el sitio, así que espera su visto bueno.

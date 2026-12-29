@@ -1,27 +1,25 @@
 ---
-name: "prompt-bench"
-order: 6
-home_title: Check whether an AI got better
-oneliner: When I change an assistant’s instructions, I use the same examples to compare its answers and see which mistakes it still makes.
-code: https://github.com/Kiri23/prompt-bench
+name: PromptBench
+kind: personal
+order: 3
+home: true
+demo: https://promptbench.kiri231.com/
 stack: [TypeScript, Deno]
+title: "Checking whether an AI improved"
+summary: "A change can fix one answer and make another worse. I built a tool that tests each version against the same examples so I can compare them."
+image_alt: "PromptBench results: the original prompt scores 0 and the changed one scores 67, marked as an improvement."
+caption: "A comparison on the project site"
 es:
-  home_title: Saber si una IA mejoró
-  oneliner: Cuando cambio las instrucciones de un asistente, uso los mismos ejemplos para comparar sus respuestas y ver qué errores sigue cometiendo.
+  title: "Saber si una IA mejoró"
+  summary: "A veces un cambio corrige una respuesta y empeora otra. Creé una herramienta que prueba cada versión con los mismos ejemplos para poder compararlas."
+  image_alt: "Resultado de PromptBench: la instrucción original saca 0 y la versión con el cambio saca 67, marcada como mejora."
+  caption: "Una comparación en la página del proyecto"
 ---
 
-## Problem
+## How I built it
 
-An instruction can fix one answer and make others worse.
+I wrote rules to score the responses for each test case. That lets me check what breaks after a change.
 
-## What I built
+## Cómo lo hice
 
-I built a library that runs each version on the same cases and scores the answers with rules written in code.
-
-## Problema
-
-Un cambio en las instrucciones puede corregir una respuesta y empeorar otras.
-
-## Solución
-
-Creé una librería que prueba cada versión con los mismos casos y evalúa las respuestas con reglas escritas en código.
+Escribí reglas para evaluar las respuestas en cada caso. Así puedo revisar cuáles fallan después de un cambio.

@@ -73,10 +73,19 @@ jobs:
             test "$(printf '%s' "$pagina" | grep -o 'aria-pressed="false"' | wc -l)" -eq 2
             printf '%s' "$pagina" | grep -qF 'id="visita"'
           done
-          # Work se arma desde docs/projects/: tiene que traer cada proyecto.
+          # Work se arma desde docs/projects/: tiene que traer cada proyecto publicado y su captura.
           for proyecto in docs/projects/*.md; do
-            nombre=$(sed -n 's/^name: "\(.*\)"$/\1/p' "$proyecto")
-            curl -fsS http://localhost:8080/work | grep -qF "<h2>$nombre</h2>"
+            slug=$(basename "$proyecto" .md)
+            if grep -q '^draft: true' "$proyecto"; then
+              if curl -fsS http://localhost:8080/work | grep -qF "id=\"$slug\""; then
+                echo "$slug es un borrador y salió publicado"; exit 1
+              fi
+              continue
+            fi
+            for ruta in /work /proyectos; do
+              curl -fsS "http://localhost:8080$ruta" | grep -qF "id=\"$slug\""
+            done
+            curl -fsS -o /dev/null "http://localhost:8080/img/projects/$slug.webp"
           done
 
       - name: Logs if it failed
