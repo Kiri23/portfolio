@@ -21,6 +21,11 @@ if (savedTheme) {
 function updateThemeLabel() {
     if (!themeButton) return;
     const isLight = root.dataset.kiri === 'claro';
+    if (root.lang === 'es') {
+        themeButton.textContent = isLight ? 'Oscuro' : 'Claro';
+        themeButton.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+        return;
+    }
     themeButton.textContent = isLight ? 'Dark' : 'Light';
     themeButton.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
 }
@@ -38,3 +43,11 @@ if (themeButton) {
 document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
+
+function syncSection() {
+    for (const link of document.querySelectorAll('.languages a')) {
+        link.hash = location.hash;
+    }
+}
+syncSection();
+window.addEventListener('hashchange', syncSection);
