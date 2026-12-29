@@ -2,7 +2,6 @@
 	import { page } from '$app/state';
 	import { language } from '$lib/pages.js';
 	import { loadProjects } from '$lib/projects.js';
-	import Ejemplo from '$lib/sections/Ejemplo.svelte';
 	const es = language(page.url.pathname) === 'es';
 	const projects = loadProjects(es ? 'es' : 'en');
 </script>
@@ -12,18 +11,17 @@
 	<meta
 		name="description"
 		content={es
-			? 'Mira cómo atender consultas sobre placas solares, organizar entregas y manejar contactos.'
-			: 'See how to answer solar inquiries, plan deliveries and manage contacts.'}
+			? 'Mira cómo organizar entregas, manejar contactos y comparar respuestas de asistentes de IA.'
+			: 'See how to plan deliveries, manage contacts and compare AI responses.'}
 	/>
 </svelte:head>
-<Ejemplo />
 <section class="band">
 	<div class="in">
-		<h2>{es ? 'Proyectos que he construido' : 'Projects I’ve built'}</h2>
+		<h1>{es ? 'Proyectos que he construido' : 'Projects I’ve built'}</h1>
 		{#each projects as project}
 			<article>
 				<div>
-					<h3>{project.name}</h3>
+					<h2>{project.name}</h2>
 					{#if project.image}
 						<img src={project.image} alt={project.imageAlt} width="780" height="470" loading="lazy" />
 					{/if}
@@ -65,7 +63,7 @@
 </section>
 
 <style>
-	h2 {
+	h1 {
 		margin-bottom: 32px;
 	}
 	article {

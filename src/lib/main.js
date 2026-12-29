@@ -44,12 +44,16 @@ document.querySelectorAll('[data-current-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
 
-// Los enlaces compartidos antes del rediseño apuntaban a secciones de Servicios.
+// Conserva los enlaces compartidos antes de mover estas secciones.
 function followOldServiceLink() {
+    if (location.hash === '#ejemplo' && ['/proyectos', '/work'].includes(location.pathname)) {
+        const services = location.pathname === '/proyectos' ? '/servicios' : '/services';
+        location.replace(services + location.hash);
+        return;
+    }
     const es = location.pathname === '/servicios';
     if (!es && location.pathname !== '/services') return;
     const paths = {
-        '#ejemplo': es ? '/proyectos' : '/work',
         '#experiencia': es ? '/perfil' : '/about',
         '#contacto': es ? '/contacto' : '/contact'
     };

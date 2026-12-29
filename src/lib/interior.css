@@ -1,0 +1,176 @@
+.interior {
+	--acento: #13634d;
+	--linea: #c9d5ce;
+	--texto: #384a45;
+	--salvia: #dff1e7;
+	--papel: #fffcf6;
+	background: var(--papel);
+	color: #1f2b2b;
+	font: clamp(16px, 1.65vw, 20px)/1.5 Arial, sans-serif;
+}
+:root[data-kiri='oscuro'] .interior {
+	--papel: #162121;
+	color: white;
+	--acento: #bcf2d6;
+	--linea: #445e54;
+	--texto: #d4e3dd;
+	--salvia: #253f36;
+}
+.interior .in {
+	width: min(88%, 1100px);
+	padding-block: clamp(36px, 6vw, 76px);
+	display: grid;
+	grid-template-columns: 34% 1fr;
+	gap: 1.4em 7%;
+}
+.interior p { color: var(--texto); text-wrap: pretty; }
+.interior p + p { margin-top: .8em; }
+.interior small {
+	display: block;
+	font-size: .83em;
+	font-weight: bold;
+	color: var(--acento);
+	margin-bottom: .66em;
+}
+.interior .identidad img {
+	display: block;
+	width: 78%;
+	height: auto;
+	border-radius: 50%;
+	margin-bottom: 1.2em;
+}
+.interior h1 {
+	font: bold clamp(34px, 4.8vw, 64px)/1.02 Arial, sans-serif;
+	letter-spacing: -.055em;
+}
+.interior .intro { align-self: center; }
+.interior .intro p:first-child {
+	font-size: 1.1em;
+	line-height: 1.4;
+	letter-spacing: -.015em;
+	color: inherit;
+}
+.interior .enlaces {
+	display: flex;
+	align-items: center;
+	gap: 1.4em;
+	font-size: .9em;
+	font-weight: bold;
+	margin-top: 1.55em;
+	flex-wrap: wrap;
+}
+.interior .enlaces a:first-child {
+	color: white;
+	background: #18523f;
+	padding: .76em 1.2em;
+	border-radius: .4em;
+	text-decoration: none;
+	outline-color: var(--acento);
+}
+.interior .historia { background: var(--salvia); }
+.interior h2 {
+	font: normal clamp(32px, 4.3vw, 54px)/1.07 Georgia, serif;
+	letter-spacing: -.04em;
+}
+.interior details {
+	border-top: 1px solid var(--linea);
+	padding: 1.05em 0;
+}
+.interior details:first-child { border: none; padding-top: 0; }
+.interior summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	cursor: pointer;
+	list-style: none;
+	font-size: 1.08em;
+	font-weight: bold;
+	letter-spacing: -.015em;
+}
+.interior summary::-webkit-details-marker { display: none; }
+.interior summary::after {
+	content: '';
+	flex: 0 0 1em;
+	height: 1em;
+	color: var(--acento);
+	background:
+		linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+		linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+.interior details[open] summary::after { background-size: 100% 2px, 0 0; }
+.interior summary small { font-size: .76em; margin-bottom: .25em; }
+.interior details p { margin-top: .75em; }
+.interior .cierre { background: #1f2b2b; color: white; }
+.interior .cierre .in { display: block; }
+.interior .cierre p { margin-top: 1.3em; color: #d4e3dd; }
+.interior .cierre a {
+	color: #bcf2d6;
+	font-weight: bold;
+	display: inline-block;
+	overflow-wrap: anywhere;
+	max-width: 100%;
+	margin-top: 1.2em;
+}
+@media (max-width: 760px) {
+	.interior .in { grid-template-columns: 1fr; }
+	.interior .identidad { display: flex; gap: 5%; align-items: center; }
+	.interior .identidad img { width: 31%; margin: 0; }
+	.interior h1 { font-size: clamp(27px, 8.5vw, 52px); }
+	.interior h2 { font-size: clamp(30px, 8.6vw, 44px); }
+	.interior details:first-child { border-top: 1px solid var(--linea); padding-top: 1.05em; }
+}
+
+.servicios .in {
+	grid-template-columns: 1fr 1.2fr;
+	align-items: center;
+}
+.servicios .casos { display: block; }
+.servicios h2 { margin-bottom: .7em; }
+.servicios summary { gap: 1em; line-height: 1.3; }
+.servicios .chat {
+	background: var(--papel);
+	padding: 1em;
+	border-radius: 14px;
+}
+.servicios .chat p {
+	font-size: .93em;
+	max-width: 90%;
+	padding: .65em .85em;
+	border-radius: 14px 14px 14px 3px;
+	background: var(--salvia);
+	line-height: 1.35;
+}
+.servicios .chat .cliente {
+	background: #18523f;
+	color: white;
+	margin-left: auto;
+	border-radius: 14px 14px 3px;
+}
+.servicios .horarios {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	margin: 1em 0;
+}
+.servicios .horarios button {
+	border: 1px solid var(--acento);
+	color: var(--acento);
+	border-radius: 7px;
+	font-size: .87em;
+	font-weight: bold;
+	min-height: 44px;
+	padding: .55em .8em;
+	outline-color: var(--acento);
+}
+.servicios .horarios [aria-pressed='true'] {
+	background: #bcf2d6;
+	color: #123e32;
+	border-color: #18523f;
+}
+.servicios .resumen { border-top: 1px solid var(--linea); padding-top: 1em; }
+.servicios .resumen strong { font-size: 1.08em; }
+.servicios .resumen div { color: var(--texto); font-size: .9em; margin-top: .25em; }
+@media (max-width: 760px) {
+	.servicios .in { grid-template-columns: 1fr; }
+	.servicios h1 { font-size: clamp(34px, 10vw, 52px); }
+}

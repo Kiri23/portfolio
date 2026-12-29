@@ -4,7 +4,7 @@
 	import Biografia from '$lib/sections/Biografia.svelte';
 	import HistoriaPersonal from '$lib/sections/HistoriaPersonal.svelte';
 	import Experiencia from '$lib/sections/Experiencia.svelte';
-	import '$lib/perfil.css';
+	import '$lib/interior.css';
 
 	const es = language(page.url.pathname) === 'es';
 </script>
@@ -16,7 +16,7 @@
 		: 'I’m Christian Nogueras, a software engineer in Puerto Rico. Read about my background and work at Akcelita, Company Sage and Snappt.'} />
 </svelte:head>
 
-<div class="perfil-personal">
+<div class="interior">
 	<Biografia {es} />
 	<HistoriaPersonal {es} />
 	<Experiencia {es} />

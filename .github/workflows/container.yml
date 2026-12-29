@@ -68,10 +68,15 @@ jobs:
           for ruta in / /work /contact; do
             curl -fsSI "http://localhost:8080$ruta" | grep -qi '^cache-control: no-cache' || { echo "$ruta sin no-cache"; exit 1; }
           done
+          for ruta in /servicios /services; do
+            pagina=$(curl -fsS "http://localhost:8080$ruta")
+            test "$(printf '%s' "$pagina" | grep -o 'aria-pressed="false"' | wc -l)" -eq 2
+            printf '%s' "$pagina" | grep -qF 'id="visita"'
+          done
           # Work se arma desde docs/projects/: tiene que traer cada proyecto.
           for proyecto in docs/projects/*.md; do
             nombre=$(sed -n 's/^name: "\(.*\)"$/\1/p' "$proyecto")
-            curl -fsS http://localhost:8080/work | grep -qF "<h3>$nombre</h3>"
+            curl -fsS http://localhost:8080/work | grep -qF "<h2>$nombre</h2>"
           done
 
       - name: Logs if it failed
