@@ -5,8 +5,8 @@ usuario.dispatchEvent(new Event('input', { bubbles: true }));
 await espera(300);
 document.querySelector('button').click();
 await espera(3000);
-// La demo es pública y cualquiera agrega contactos: el filtro deja fuera nombres y teléfonos de personas.
+// La demo es pública y cualquiera agrega contactos: este filtro muestra solo negocios de muestra. Mira la imagen igual.
 const filtro = document.querySelector('input');
-filtro.value = 'al';
+filtro.value = 'health';
 filtro.dispatchEvent(new Event('input', { bubbles: true }));
 [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Search').click();

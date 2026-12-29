@@ -11,7 +11,7 @@ image_alt: "Contact list in myContacts with phone, fax and email columns, a filt
 caption: "Sample contacts in the public demo"
 es:
   title: "Pasar contactos de un programa a otro"
-  summary: "Un cliente necesitaba cambiar de sistema. Creé una aplicación para importar su lista, corregir los datos y guardarlos en el formato que aceptaba el otro programa."
+  summary: "Un cliente necesitaba cambiar de sistema. Creé una aplicación para importar su lista, corregir los datos y exportar un archivo que el otro programa pudiera leer."
   image_alt: "Lista de contactos en myContacts con teléfono, fax y correo, un filtro y enlaces para exportar e importar."
   caption: "Contactos de muestra en la demo pública"
 ---

@@ -22,10 +22,10 @@ Responde esto antes de escribir:
 ## 2. Captura la pantalla
 
 ```sh
-node scripts/capturar-proyecto.mjs <slug> <url> --pasos scripts/capturas/<slug>.js
+node scripts/capturar-proyecto.mjs <slug> --url <url> --pasos scripts/capturas/<slug>.js
 ```
 
-`--pasos` es el JavaScript que lleva la página hasta la pantalla que elegiste. Guárdalo para poder repetir la captura cuando el proyecto cambie. Si la primera pantalla ya sirve, quita la opción. Para una app angosta, añade `--ancho 640`. El comando usa `chromium-browser`; si el tuyo tiene otro nombre, ponlo en la variable `CHROMIUM`.
+`--pasos` es el JavaScript que lleva la página hasta la pantalla que elegiste. Guárdalo para poder repetir la captura cuando el proyecto cambie. Si la primera pantalla ya sirve, quita la opción. Para una app angosta, añade `--ancho 640`. Si tarda en cargar, `--espera 10000`. El comando usa `chromium-browser`; si el tuyo tiene otro nombre, ponlo en la variable `CHROMIUM`.
 
 Abre la imagen y mírala. Tiene que cumplir todo esto:
 
@@ -85,9 +85,9 @@ El español es de Puerto Rico, con «tú».
 npm ci               # solo la primera vez
 npm run proyectos    # dice qué le falta a cada ficha
 npm run build
-node scripts/revisar-paginas.mjs <carpeta> /proyectos /work
+node scripts/revisar-paginas.mjs /proyectos /work --salida <carpeta>
 ```
 
-`npm run build` se detiene si una ficha publicada está incompleta. En Termux, si dice `vite: not found`, usa `node node_modules/vite/bin/vite.js build`. El último comando prueba cuatro anchos en claro y en oscuro, y deja las capturas en `<carpeta>`, que ya tiene que existir. Míralas.
+`npm run build` se detiene si una ficha publicada está incompleta. En Termux, si dice `vite: not found`, usa `node node_modules/vite/bin/vite.js build`. El último comando prueba cuatro anchos en claro y en oscuro, y deja las capturas en `<carpeta>`. Míralas.
 
 Abre un PR y muéstrale a Christian la captura y el texto. El merge a `master` publica el sitio, así que espera su visto bueno.

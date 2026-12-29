@@ -32,7 +32,7 @@ export async function conNavegador(tarea, limiteMs = 90000) {
 	});
 	const fallo = new Promise((_, reject) => {
 		proceso.on('error', reject);
-		proceso.on('exit', () => reject(new Error('Chromium se cerró antes de terminar')));
+		proceso.on('exit', () => reject(new Error(`Chromium se cerró antes de terminar (el límite es ${limiteMs / 1000} s)`)));
 	});
 	const limite = setTimeout(() => proceso.kill('SIGKILL'), limiteMs);
 

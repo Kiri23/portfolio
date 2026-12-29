@@ -1,5 +1,5 @@
 // Captura la pantalla real de un proyecto y la guarda como static/img/projects/<slug>.webp
-//   node scripts/capturar-proyecto.mjs <slug> <url> [--pasos pasos.js] [--espera ms] [--ancho px]
+//   node scripts/capturar-proyecto.mjs <slug> --url <url> [--pasos pasos.js] [--espera ms] [--ancho px]
 // Sale de 1500 px de ancho en 16:10. --ancho es el de la ventana: bájalo si la app es angosta y quedan márgenes vacíos.
 // --pasos corre ese JavaScript en la página antes de la foto, para llegar a la pantalla que cuenta la historia.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,11 +8,12 @@ import { conNavegador } from './navegador.mjs';
 
 const { values, positionals } = parseArgs({
 	allowPositionals: true,
-	options: { pasos: { type: 'string' }, espera: { type: 'string', default: '5000' }, ancho: { type: 'string', default: '1000' } }
+	options: { url: { type: 'string' }, pasos: { type: 'string' }, espera: { type: 'string', default: '5000' }, ancho: { type: 'string', default: '1000' } }
 });
-const [slug, url] = positionals;
+const [slug] = positionals;
+const { url } = values;
 if (!/^[a-z0-9-]+$/.test(slug ?? '') || !url) {
-	console.error('Uso: node scripts/capturar-proyecto.mjs <slug> <url> [--pasos pasos.js] [--espera ms] [--ancho px]');
+	console.error('Uso: node scripts/capturar-proyecto.mjs <slug> --url <url> [--pasos pasos.js] [--espera ms] [--ancho px]');
 	process.exit(1);
 }
 const ancho = Number(values.ancho);

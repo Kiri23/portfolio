@@ -1,10 +1,19 @@
-// Abre build/ en Chromium y revisa ancho, imágenes y desplegables. Uso: node scripts/revisar-paginas.mjs <carpeta-de-capturas> <ruta>...
-import { createReadStream, existsSync, writeFileSync } from 'node:fs';
+// Abre build/ en Chromium y revisa ancho, imágenes y desplegables. Uso: node scripts/revisar-paginas.mjs <ruta>... --salida <carpeta>
+import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
+import { parseArgs } from 'node:util';
 import { conNavegador } from './navegador.mjs';
 
-const [salida, ...rutas] = process.argv.slice(2);
+const { values: { salida }, positionals: rutas } = parseArgs({
+	allowPositionals: true,
+	options: { salida: { type: 'string' } }
+});
+if (!salida || !rutas.length) {
+	console.error('Uso: node scripts/revisar-paginas.mjs <ruta>... --salida <carpeta>');
+	process.exit(1);
+}
+mkdirSync(salida, { recursive: true });
 const tipos = {
 	'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
 	'.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'
