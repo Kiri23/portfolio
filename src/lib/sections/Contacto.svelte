@@ -7,9 +7,9 @@
 
 <section class="band con" id="contacto">
 	<div class="in">
-		<h2>
+		<h1>
 			{es ? '¿Qué tarea te gustaría quitarte de encima?' : 'What task would you like to take off your plate?'}
-		</h2>
+		</h1>
 		<p>
 			{es
 				? 'Escríbeme con una descripción corta de tu negocio y lo que necesitas.'
@@ -24,6 +24,10 @@
 			</button><a class="btn alt" href="https://www.linkedin.com/in/christian-nogueras">
 				{es ? 'Ver LinkedIn' : 'View LinkedIn'}
 			</a>
+			<a href="/resume.pdf" class="btn alt" target="_blank" rel="noreferrer">
+				{es ? 'Ver resumé' : 'View résumé'} ↗
+			</a>
+			<a href="https://github.com/Kiri23" class="btn alt">GitHub ↗</a>
 		</div>
 	</div>
 </section>
@@ -37,7 +41,7 @@
 	}
 	.mail {
 		display: block;
-		font: 600 clamp(18px, 4.6vw, 34px)/1.2 var(--kiri-ui);
+		font: 600 clamp(18px, 4.6vw, 34px)/1.2 var(--heading);
 		overflow-wrap: anywhere;
 		margin-bottom: 22px;
 	}

@@ -7,10 +7,10 @@
 
 <section class="band" id="servicios">
 	<div class="in">
-		<h2>{es ? 'Lo que puedo hacer por ti' : 'What I can do for you'}</h2>
+		<h1>{es ? 'Lo que puedo hacer por ti' : 'What I can do for you'}</h1>
 		<div class="list">
 			<article>
-				<h3>{es ? 'Automatización con AI' : 'AI automation'}</h3>
+				<h2>{es ? 'Automatización con AI' : 'AI automation'}</h2>
 				<div>
 					<p>
 						{es
@@ -25,7 +25,7 @@
 				</div>
 			</article>
 			<article>
-				<h3>{es ? 'Asistentes de AI' : 'AI assistants'}</h3>
+				<h2>{es ? 'Asistentes de AI' : 'AI assistants'}</h2>
 				<div>
 					<p>
 						{es
@@ -40,7 +40,7 @@
 				</div>
 			</article>
 			<article>
-				<h3>{es ? 'Páginas web y tiendas en línea' : 'Websites and online stores'}</h3>
+				<h2>{es ? 'Páginas web y tiendas en línea' : 'Websites and online stores'}</h2>
 				<div>
 					<p>
 						{es
@@ -55,7 +55,7 @@
 				</div>
 			</article>
 			<article>
-				<h3>{es ? 'Sistemas a la medida' : 'Custom software'}</h3>
+				<h2>{es ? 'Sistemas a la medida' : 'Custom software'}</h2>
 				<div>
 					<p>
 						{es
@@ -70,7 +70,7 @@
 				</div>
 			</article>
 			<article>
-				<h3>{es ? 'Conexión entre programas' : 'Software integrations'}</h3>
+				<h2>{es ? 'Conexión entre programas' : 'Software integrations'}</h2>
 				<div>
 					<p>
 						{es
@@ -85,7 +85,7 @@
 				</div>
 			</article>
 			<article>
-				<h3>{es ? 'Mejora de sistemas existentes' : 'Improvements to existing systems'}</h3>
+				<h2>{es ? 'Mejora de sistemas existentes' : 'Improvements to existing systems'}</h2>
 				<div>
 					<p>
 						{es
@@ -104,6 +104,7 @@
 </section>
 
 <style>
+	.list h2 { font-size: 22px; }
 	.list {
 		margin-top: 32px;
 		border-top: 2px solid var(--ink);

@@ -1,7 +1,7 @@
 ---
 name: "Rutero"
 order: 2
-oneliner: "Delivery routes in Puerto Rico from a list of addresses or a photo of an invoice."
+oneliner: "Give Rutero a list of addresses in Puerto Rico or a photo of an invoice. It groups deliveries by town and gives drivers directions to each stop."
 stack: [Python, JavaScript, ArcGIS]
 code: private
 links:
@@ -10,7 +10,7 @@ note: "Photos return sample invoices in the public demo."
 image: /img/projects/rutero-resumen.png
 image_alt: "Rutero screen: a 12-stop route ordered by town, with estimated time and distance and a View in Maps button"
 es:
-  oneliner: Rutas de entrega en Puerto Rico a partir de una lista de direcciones o una foto de una factura.
+  oneliner: "Con una lista de direcciones de Puerto Rico o una foto de una factura, Rutero organiza las entregas por pueblo y le indica al chofer cómo llegar a cada parada."
   note: La demo pública usa facturas de muestra al recibir fotos.
   image_alt: Ruta de 12 paradas en Rutero ordenadas por pueblo, con tiempo y distancia estimados y un botón para abrir el mapa.
 ---

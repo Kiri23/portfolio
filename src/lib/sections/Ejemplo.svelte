@@ -7,14 +7,15 @@
 
 <section class="band sol" id="ejemplo">
 	<div class="in">
-		<h2>
+		<p class="sample">{es ? 'Ejemplo de automatización' : 'Automation example'}</p>
+		<h1>
 			{es
-				? 'Ejemplo: leads para una compañía de sistemas solares'
-				: 'How a solar company can follow up on leads'}
-		</h2>
+				? 'De una pregunta sobre placas solares a una cita'
+				: 'From a solar panel inquiry to a home visit'}
+		</h1>
 		<p class="lead">
 			{es
-				? 'Una persona pide información por un anuncio. En vez de esperar a que alguien la llame, el sistema le contesta, hace las preguntas básicas y le pasa al vendedor un lead organizado.'
+				? 'Una persona pide información por un anuncio. En vez de esperar a que alguien la llame, el sistema le contesta, hace las preguntas básicas y le pasa al vendedor una ficha con los datos de la visita.'
 				: 'Someone requests information through an ad. Instead of waiting for a call, they get an immediate reply. The system asks a few questions and sends the sales rep a lead summary.'}
 		</p>
 		<div class="duo">
@@ -42,7 +43,7 @@
 				<p class="me">{es ? 'El jueves' : 'Thursday'}</p>
 			</div>
 			<div class="ficha">
-				<h3>{es ? 'Lo que recibe el vendedor' : 'What the sales rep receives'}</h3>
+				<h2>{es ? 'Lo que recibe el vendedor' : 'What the sales rep receives'}</h2>
 				<strong>{es ? 'Prioridad alta' : 'High priority'}</strong>
 				<dl>
 					<div>
@@ -73,16 +74,16 @@
 			</div>
 		</div>
 		<small>{es ? 'Conversación y datos de muestra.' : 'Sample conversation and data.'}</small>
-		<h3 class="t">{es ? 'Qué más puede hacer el sistema' : 'What else the system can do'}</h3>
+		<h2 class="t">{es ? 'Qué más puede hacer el sistema' : 'What else the system can do'}</h2>
 		<ul>
 			<li>
 				{es
-					? 'Reunir en un solo lugar los leads de Facebook, Instagram, WhatsApp y la página web.'
+					? 'Reunir en un solo lugar las consultas de Facebook, Instagram, WhatsApp y la página web.'
 					: 'Bring leads from Facebook, Instagram, WhatsApp and your website together in one place.'}
 			</li>
 			<li>
 				{es
-					? 'Eliminar duplicados y asignar cada lead al vendedor de su zona.'
+					? 'Eliminar duplicados y asignar cada consulta al vendedor de su zona.'
 					: 'Remove duplicates and assign each lead to the local sales rep.'}
 			</li>
 			<li>
@@ -100,9 +101,16 @@
 </section>
 
 <style>
+	.sample {
+		color: var(--soft);
+		font-size: 15px;
+		font-weight: 600;
+		margin-bottom: 12px;
+	}
 	.sol {
 		background: var(--steel);
 	}
+	.sol h2 { font-size: 22px; }
 	.sol .lead {
 		margin-top: 16px;
 	}
@@ -169,7 +177,7 @@
 		font-size: 13px;
 		color: var(--soft);
 	}
-	.sol h3.t {
+	.sol h2.t {
 		margin-top: 36px;
 	}
 	.sol ul {

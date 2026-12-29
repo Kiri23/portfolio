@@ -27,7 +27,7 @@
 			href={es ? '/inicio' : '/'}
 			aria-label={es ? 'Christian Nogueras, inicio' : 'Christian Nogueras, home'}
 		>
-			<span class="kiri-marca-punto" aria-hidden="true"></span>
+			<img src="/img/christian-nogueras.jpg" alt="" width="44" height="44" />
 			Christian Nogueras
 		</a>
 		<nav class="desktop-nav" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
@@ -50,24 +50,24 @@
 				{/each}
 			</nav>
 		{/if}
-		<button class="kiri-btn kiri-btn--texto theme-toggle" type="button" data-theme-toggle>
-			{es ? 'Claro' : 'Light'}
+		<button class="theme-toggle" type="button" data-theme-toggle>
+			{es ? 'Oscuro' : 'Dark'}
 		</button>
 	</div>
 </header>
 
-<main class="page-shell">
+<main>
 	{@render children()}
 </main>
 
 <footer class="site-footer">
 	<span>
-		Christian Nogueras{current?.es === '/servicios' ? ' Rosado' : ''} · <span data-current-year></span>
+		Christian Nogueras Rosado · <span data-current-year></span>
 	</span>
 	<span>Puerto Rico</span>
 </footer>
 
-<nav class="kiri-nav mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
+<nav class="mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
 	{#each links as link}
 		<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
 			<span class="icono" aria-hidden="true">
