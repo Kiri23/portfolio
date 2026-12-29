@@ -1,3 +1,5 @@
+export const email = 'christiannogueras94@gmail.com';
+
 export const pages = [
 	{ en: '/', es: '/inicio', labels: { en: 'Home', es: 'Inicio' }, icon: '○', currentIcon: '●' },
 	{ en: '/about', es: '/perfil', labels: { en: 'Profile', es: 'Perfil' }, icon: '○', currentIcon: '●' },

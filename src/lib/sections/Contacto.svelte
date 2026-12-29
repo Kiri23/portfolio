@@ -1,6 +1,6 @@
 <script>
 	import { page } from '$app/state';
-	import { language } from '$lib/pages.js';
+	import { email, language } from '$lib/pages.js';
 
 	const es = language(page.url.pathname) === 'es';
 </script>
@@ -15,8 +15,8 @@
 				? 'Escríbeme con una descripción corta de tu negocio y lo que necesitas.'
 				: 'Send me a short description of your business and what you need.'}
 		</p>
-		<a class="mail" id="mail" href="mailto:christian_nogueras94@hotmail.com">
-			christian_nogueras94@hotmail.com
+		<a class="mail" id="mail" href="mailto:{email}">
+			{email}
 		</a>
 		<div class="row">
 			<button class="btn" id="copy" hidden type="button" aria-live="polite">

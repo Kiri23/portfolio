@@ -39,6 +39,7 @@ export function loadProjects(lang = 'en') {
 		projects.push({
 			slug: slugFromPath(path),
 			name: data.name,
+			homeTitle: data.home_title,
 			order: data.order,
 			oneliner: data.oneliner,
 			stack: data.stack ?? [],

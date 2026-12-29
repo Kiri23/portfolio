@@ -10,6 +10,7 @@
 	const lang = language(path);
 	const es = lang === 'es';
 	const current = pages.find((item) => item[lang] === path);
+	const home = current === pages[0];
 	const links = pages.map((item) => ({ ...item, href: item[lang], label: item.labels[lang] }));
 	function isCurrent(href) {
 		return page.url.pathname === href;
@@ -20,16 +21,18 @@
 	<script src={mainScript} defer></script>
 </svelte:head>
 
-<header class="site-header">
+<header class="site-header" class:portada={home}>
 	<div class="site-header__inner">
-		<a
-			class="brand"
-			href={es ? '/inicio' : '/'}
-			aria-label={es ? 'Christian Nogueras, inicio' : 'Christian Nogueras, home'}
-		>
-			<img src="/img/christian-nogueras.jpg" alt="" width="44" height="44" />
-			Christian Nogueras
-		</a>
+		{#if !home}
+			<a
+				class="brand"
+				href={es ? '/inicio' : '/'}
+				aria-label={es ? 'Christian Nogueras, inicio' : 'Christian Nogueras, home'}
+			>
+				<img src="/img/christian-nogueras.jpg" alt="" width="44" height="44" />
+				Christian Nogueras
+			</a>
+		{/if}
 		<nav class="desktop-nav" aria-label={es ? 'Navegación principal' : 'Main navigation'}>
 			{#each links as link}
 				<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
@@ -67,7 +70,7 @@
 	<span>Puerto Rico</span>
 </footer>
 
-<nav class="mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
+<nav class:portada={home} class="mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
 	{#each links as link}
 		<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
 			<span class="icono" aria-hidden="true">
