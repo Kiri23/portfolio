@@ -238,13 +238,15 @@
 	cursor: pointer;
 }
 .contacto .caminos label:has(:checked) { background: var(--salvia); border-color: var(--acento); }
-.contacto .caminos label:has(:focus-visible) { outline: 3px solid var(--acento); outline-offset: 3px; }
 .contacto .caminos input {
 	flex: 0 0 20px;
 	height: 20px;
 	margin: 0;
 	accent-color: var(--acento);
-	outline: none;
+}
+@supports selector(:has(*)) {
+	.contacto .caminos label:has(:focus-visible) { outline: 3px solid var(--acento); outline-offset: 3px; }
+	.contacto .caminos input { outline: none; }
 }
 .contacto .carta { background: var(--papel); border-radius: 12px; padding: .4em 1.1em 1.1em; }
 .contacto .carta > div {
@@ -253,6 +255,7 @@
 	font-size: .92em;
 	overflow-wrap: anywhere;
 }
+.contacto .carta span { display: block; }
 .contacto .carta b { display: block; font-size: .88em; color: var(--acento); }
 .contacto ul, .contacto ol { list-style: none; margin: 0; padding: 0; }
 .contacto .carta li {
