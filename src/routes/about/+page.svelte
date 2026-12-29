@@ -33,7 +33,7 @@
 </header>
 
 <section class="section about-grid" aria-labelledby="experience-title">
-	<img class="about-grid__image" src="/img/portrait.jpg" alt="Christian Nogueras" width="250" height="250">
+	<img class="about-grid__image" src="/img/christian-nogueras.jpg" alt="Christian Nogueras" width="960" height="960">
 	<div class="about-copy">
 		<h2 class="section-heading" id="experience-title">Experience</h2>
 		{#each experience as job}

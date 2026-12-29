@@ -220,7 +220,7 @@ img {
   object-fit: cover;
   border-radius: var(--kiri-r-lg);
   border: var(--kiri-b-hilo) solid var(--kiri-linea);
-  filter: saturate(.75);
+  height: auto;
 }
 
 .about-copy p {

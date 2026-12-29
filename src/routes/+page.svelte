@@ -11,7 +11,7 @@
 			<p class="lede">I build web products end to end: React and TypeScript in the browser, Python, Node, and .NET behind it. My latest work gives AI agents a safe way into an existing platform.</p>
 		</div>
 		<figure class="hero__portrait">
-			<img src="/img/home-portrait.jpg" alt="Portrait of Christian Nogueras" width="960" height="960">
+			<img src="/img/christian-nogueras.jpg" alt="Portrait of Christian Nogueras" width="960" height="960">
 		</figure>
 	</div>
 	<div class="hero__footer">
