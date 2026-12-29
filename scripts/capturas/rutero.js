@@ -1,0 +1,12 @@
+const espera = (ms) => new Promise((listo) => setTimeout(listo, ms));
+const boton = (texto) => [...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim() === texto);
+document.querySelector('#usar-ejemplo').click();
+await espera(1500);
+boton('Cargar').click();
+for (let i = 0; i < 40 && document.querySelector('#calcular').disabled; i++) await espera(1000);
+await espera(2000);
+document.querySelector('#calcular').click();
+await espera(1000);
+document.activeElement.value = 'Carr 2 Km 48, Manatí';
+document.activeElement.dispatchEvent(new Event('input', { bubbles: true }));
+boton('Ordenar desde ahí').click();

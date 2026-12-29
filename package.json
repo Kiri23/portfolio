@@ -5,7 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"proyectos": "node scripts/validar-proyectos.mjs",
+		"build": "node scripts/validar-proyectos.mjs && vite build",
 		"preview": "vite preview"
 	},
 	"devDependencies": {

@@ -104,17 +104,6 @@ button {
 .btn:focus-visible {
 	outline-color: var(--ink);
 }
-.actions {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 14px 24px;
-	margin-top: 26px;
-}
-.actions a:not(.btn) {
-	font-size: 16px;
-	font-weight: 600;
-}
 .site-header {
 	position: sticky;
 	top: 0;
