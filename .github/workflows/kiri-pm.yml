@@ -10,6 +10,7 @@ name: kiri-pm
 
 on:
   push:
+    branches: [master]
   pull_request:
     types: [opened, closed, reopened]
   issues:
