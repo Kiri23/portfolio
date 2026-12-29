@@ -11,7 +11,7 @@
 	const es = lang === 'es';
 	const current = pages.find((item) => item[lang] === path);
 	const home = current === pages[0];
-	const profile = current?.en === '/about';
+	const showAvatar = current?.en === '/work' || current?.en === '/contact';
 	const links = pages.map((item) => ({ ...item, href: item[lang], label: item.labels[lang] }));
 	function isCurrent(href) {
 		return page.url.pathname === href;
@@ -30,7 +30,7 @@
 				href={es ? '/inicio' : '/'}
 				aria-label={es ? 'Christian Nogueras, inicio' : 'Christian Nogueras, home'}
 			>
-				{#if !profile}
+				{#if showAvatar}
 					<img src="/img/christian-nogueras.jpg" alt="" width="44" height="44" />
 				{/if}
 				Christian Nogueras

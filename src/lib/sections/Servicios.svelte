@@ -1,131 +1,47 @@
 <script>
-	import { page } from '$app/state';
-	import { language } from '$lib/pages.js';
-
-	const es = language(page.url.pathname) === 'es';
+	let { es } = $props();
 </script>
 
-<section class="band" id="servicios">
-	<div class="in">
-		<h1>{es ? 'Lo que puedo hacer por ti' : 'What I can do for you'}</h1>
-		<div class="list">
-			<article>
-				<h2>{es ? 'Automatización con AI' : 'AI automation'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Tareas repetitivas que se hacen solas: leer documentos, sacar los datos y ponerlos donde van.'
-							: 'Automate repetitive tasks like reading documents, extracting data and sending it where it belongs.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: facturas, formularios, correos y reportes.'
-							: 'I can help with invoices, forms, emails and reports.'}
-					</em>
-				</div>
-			</article>
-			<article>
-				<h2>{es ? 'Asistentes de AI' : 'AI assistants'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Un asistente que contesta con la información de tu negocio y pasa a una persona lo que no puede resolver.'
-							: 'An assistant answers questions using your business information and hands anything it can’t resolve to a person.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: preguntas de clientes o búsqueda en documentos internos.'
-							: 'It can answer customer questions or search internal documents.'}
-					</em>
-				</div>
-			</article>
-			<article>
-				<h2>{es ? 'Páginas web y tiendas en línea' : 'Websites and online stores'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Páginas rápidas, claras y hechas para verse bien en el celular.'
-							: 'Fast, easy-to-use websites designed for mobile devices.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: presentar servicios, vender productos o recibir solicitudes.'
-							: 'Showcase services, sell products or take requests.'}
-					</em>
-				</div>
-			</article>
-			<article>
-				<h2>{es ? 'Sistemas a la medida' : 'Custom software'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Una aplicación para la forma en que tu equipo trabaja, cuando la hoja de cálculo ya no da más.'
-							: 'When a spreadsheet is no longer enough, I build an app around the way your team works.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: citas, inventario, solicitudes y portales de clientes.'
-							: 'Manage appointments, inventory, requests and customer portals.'}
-					</em>
-				</div>
-			</article>
-			<article>
-				<h2>{es ? 'Conexión entre programas' : 'Software integrations'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Hago que tus sistemas compartan datos, para no entrar lo mismo dos veces.'
-							: 'I connect your systems so you only have to enter data once.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: integraciones, limpieza de datos y migraciones.'
-							: 'I handle integrations, data cleanup and migrations.'}
-					</em>
-				</div>
-			</article>
-			<article>
-				<h2>{es ? 'Mejora de sistemas existentes' : 'Improvements to existing systems'}</h2>
-				<div>
-					<p>
-						{es
-							? 'Reviso, arreglo y modernizo aplicaciones lentas, viejas o costosas de mantener.'
-							: 'I review, fix and modernize applications that are slow, outdated or expensive to maintain.'}
-					</p>
-					<em>
-						{es
-							? 'Por ejemplo: cambio de tecnología, base de datos o servicios en la nube.'
-							: 'I can help you switch technologies, databases or cloud services.'}
-					</em>
-				</div>
-			</article>
-		</div>
-	</div>
+<section class="in casos">
+	<h2>{es ? '¿Te pasa algo parecido?' : 'Does this sound familiar?'}</h2>
+	<details>
+		<summary>{es ? 'Me llegan pedidos por mensajes y se me pierden.' : 'I lose track of orders in my messages.'}</summary>
+		<p>
+			{es
+				? 'Puedo crear una página para recibir pedidos y ver cuáles faltan por confirmar. Si ya usas una hoja de cálculo, podemos enviar los datos ahí.'
+				: 'I can build an order page that shows which orders still need confirmation. If you already use a spreadsheet, we can send the details there.'}
+		</p>
+	</details>
+	<details>
+		<summary>{es ? 'Copio los datos de cada factura.' : 'I type in every invoice.'}</summary>
+		<p>
+			{es
+				? 'Puedo preparar el número de factura, el suplidor y el total para que revises los datos antes de guardarlos en tu sistema.'
+				: 'I can pull out the invoice number, supplier and total for you to review before saving them to your system.'}
+		</p>
+	</details>
+	<details>
+		<summary>{es ? 'Necesito una página para vender por internet.' : 'I need a website to sell online.'}</summary>
+		<p>
+			{es
+				? 'Puedo crear una tienda donde tus clientes vean los productos disponibles, escojan cómo recibirlos y paguen desde el celular.'
+				: 'I can build a store where customers see what’s available, choose delivery or pickup and pay from their phone.'}
+		</p>
+	</details>
+	<details>
+		<summary>{es ? 'Tengo que entrar los mismos datos dos veces.' : 'I enter the same information twice.'}</summary>
+		<p>
+			{es
+				? 'Revisamos qué programas usas. Si permiten conectarse, puedo hacer que al registrar un cliente en uno, también aparezca en el otro.'
+				: 'We’ll check which apps you use. If they support it, I can connect them so that adding a customer to one also updates the other.'}
+		</p>
+	</details>
+	<details>
+		<summary>{es ? 'Mi sistema se tarda demasiado.' : 'My software is too slow.'}</summary>
+		<p>
+			{es
+				? 'Me enseñas qué paso te hace esperar. Mido cuánto tarda, reviso la causa y probamos el cambio con la misma tarea.'
+				: 'Show me where you get stuck waiting. I’ll time that step, find the cause and test the fix on the same task.'}
+		</p>
+	</details>
 </section>
-
-<style>
-	.list h2 { font-size: 22px; }
-	.list {
-		margin-top: 32px;
-		border-top: 2px solid var(--ink);
-	}
-	.list article {
-		display: grid;
-		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		gap: 8px 32px;
-		padding: 24px 0;
-		border-bottom: 1px solid var(--soft);
-	}
-	.list em {
-		display: block;
-		margin-top: 8px;
-		font-style: normal;
-		color: var(--soft);
-		font-size: 16px;
-	}
-	@media (max-width: 640px) {
-		.list article {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-</style>
