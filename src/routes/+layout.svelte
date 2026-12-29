@@ -70,11 +70,14 @@
 	<span>Puerto Rico</span>
 </footer>
 
-<nav class:portada={home} class="mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
+<nav class="mobile-nav" aria-label={es ? 'Navegación móvil' : 'Mobile navigation'}>
 	{#each links as link}
 		<a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
 			<span class="icono" aria-hidden="true">
-				{isCurrent(link.href) ? link.currentIcon : link.icon}
+				<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+					stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+					<path d={link.iconPath} />
+				</svg>
 			</span>{link.label}
 		</a>
 	{/each}
