@@ -73,6 +73,11 @@ jobs:
             test "$(printf '%s' "$pagina" | grep -o 'aria-pressed="false"' | wc -l)" -eq 2
             printf '%s' "$pagina" | grep -qF 'id="visita"'
           done
+          # Contacto lleva un correo preparado para cada motivo: proyecto y empleo.
+          for ruta in /contacto /contact; do
+            pagina=$(curl -fsS "http://localhost:8080$ruta")
+            test "$(printf '%s' "$pagina" | grep -o 'href="mailto:[^"]*subject=[^"]*body=' | wc -l)" -eq 2
+          done
           # Work se arma desde docs/projects/: tiene que traer cada proyecto publicado y su captura.
           work=$(curl -fsS http://localhost:8080/work)
           proyectos=$(curl -fsS http://localhost:8080/proyectos)
