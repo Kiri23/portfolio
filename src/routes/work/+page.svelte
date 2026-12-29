@@ -2,94 +2,107 @@
 	import { page } from '$app/state';
 	import { language } from '$lib/pages.js';
 	import { loadProjects } from '$lib/projects.js';
-
+	import Ejemplo from '$lib/sections/Ejemplo.svelte';
 	const es = language(page.url.pathname) === 'es';
-
 	const projects = loadProjects(es ? 'es' : 'en');
 </script>
 
 <svelte:head>
-	<title>{es ? 'Proyectos · Christian Nogueras' : 'Work · Christian Nogueras'}</title>
+	<title>{es ? 'Proyectos' : 'Projects'} · Christian Nogueras</title>
 	<meta
 		name="description"
-		content={es ? 'Proyectos destacados de Christian Nogueras.' : 'Selected projects by Christian Nogueras.'}
+		content={es
+			? 'Mira cómo atender consultas sobre placas solares, organizar entregas y manejar contactos.'
+			: 'See how to answer solar inquiries, plan deliveries and manage contacts.'}
 	/>
 </svelte:head>
-
-<header class="page-intro">
-	<p class="eyebrow">{es ? 'Proyectos' : 'Work'}</p>
-	<h1 class="page-title">{es ? 'Proyectos en producción.' : 'Work that ships.'}</h1>
-	<p class="lede">
-		{es
-			? 'Desde agentes de IA para una plataforma empresarial hasta un sistema de diseño que funciona sin compilación. En cada proyecto te cuento qué problema encontré y cómo lo resolví.'
-			: 'From AI agents on an enterprise platform to a design system with no build step. Each one starts with a problem and ends with the fix I built for it.'}
-	</p>
-</header>
-
-<section class="section project-list" aria-label={es ? 'Proyectos destacados' : 'Selected projects'}>
-	{#each projects as project}
-		<article class="project">
-			{#if project.image}
-				<img class="project__image" src={project.image} alt={project.imageAlt} width="780" height="470" />
-			{:else if project.slug === 'kiri-design'}
-				<div class="project__visual" aria-hidden="true" inert>
-					<ul class="project__swatches">
-						<li style="background: var(--kiri-marca)"></li>
-						<li style="background: var(--kiri-bien)"></li>
-						<li style="background: var(--kiri-mal)"></li>
-						<li style="background: var(--kiri-ojo)"></li>
-						<li style="background: var(--kiri-tinta-suave)"></li>
-					</ul>
-					<button class="kiri-btn kiri-btn--primario" type="button">
-						{es ? 'Botón principal' : 'Primary button'}
-					</button>
-				</div>
-			{:else if project.problem.length > 0}
-				<div class="project__visual project__visual--problem">
-					<p class="eyebrow">{es ? 'El problema' : 'The problem'}</p>
-					<blockquote class="project__problem">{project.problem.join(' ')}</blockquote>
-				</div>
-			{/if}
-			<div class="project__meta">
-				<div class="project__headline">
-					<h2>{project.name}</h2>
-					<ul class="project__tags">
-						{#each project.stack as tech}
-							<li>{tech}</li>
-						{/each}
-					</ul>
-				</div>
-				<p class="project__description">{project.oneliner}</p>
-				{#if project.image || project.slug === 'kiri-design'}
-					{#each project.problem as paragraph}
-						<p class="project__description">{paragraph}</p>
-					{/each}
-				{/if}
-				{#each project.built as paragraph}
-					<p class="project__description">{paragraph}</p>
-				{/each}
-				{#if project.hardPart.length > 0}
-					<p class="project__description">
-						<strong>{es ? 'El reto.' : 'The hard part.'}</strong>
-						{project.hardPart.join(' ')}
-					</p>
-				{/if}
-				<div class="project__links">
-					{#each project.links as link}
-						<a class="kiri-btn kiri-btn--primario" href={link.url} target="_blank" rel="noreferrer">
-							{es ? (link.label_es ?? link.label) : link.label} <span aria-hidden="true">↗</span>
-						</a>
-					{/each}
-					{#if project.code && project.code !== 'private'}
-						<a class="kiri-btn kiri-btn--texto" href={project.code} target="_blank" rel="noreferrer">
-							{es ? 'Código ' : 'Code '}<span aria-hidden="true">↗</span>
-						</a>
+<Ejemplo />
+<section class="band">
+	<div class="in">
+		<h2>{es ? 'Proyectos que he construido' : 'Projects I’ve built'}</h2>
+		{#each projects as project}
+			<article>
+				<div>
+					<h3>{project.name}</h3>
+					{#if project.image}
+						<img src={project.image} alt={project.imageAlt} width="780" height="470" loading="lazy" />
 					{/if}
 				</div>
-				{#if project.note}
-					<p class="project__description"><small>{project.note}</small></p>
-				{/if}
-			</div>
-		</article>
-	{/each}
+				<div>
+					<p>{project.oneliner}</p>
+					{#if project.links.length || (project.code && project.code !== 'private')}
+						<div class="actions">
+							{#each project.links as link}
+								<a class="btn" href={link.url} target="_blank" rel="noreferrer">
+									{es ? 'Probar' : 'Try'}
+									{project.name} ↗
+								</a>
+							{/each}
+							{#if project.code && project.code !== 'private'}
+								<a href={project.code} target="_blank" rel="noreferrer">
+									{es ? 'Ver código' : 'View code'} ↗
+								</a>
+							{/if}
+						</div>
+					{/if}
+					{#if project.note}<small>{project.note}</small>{/if}
+					<details>
+						<summary>{es ? 'Cómo lo construí' : 'How I built it'}</summary>
+						{#each [...project.problem, ...project.built, ...project.hardPart] as paragraph}
+							<p>{paragraph}</p>
+						{/each}
+						<small>{project.stack.join(' · ')}</small>
+					</details>
+				</div>
+			</article>
+		{/each}
+		<div class="actions">
+			<a class="btn" href={es ? '/contacto' : '/contact'}>
+				{es ? 'Cuéntame qué necesitas' : 'Tell me what you need'}
+			</a>
+		</div>
+	</div>
 </section>
+
+<style>
+	h2 {
+		margin-bottom: 32px;
+	}
+	article {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 20px 48px;
+		border-top: 1px solid var(--soft);
+		padding: 32px 0;
+	}
+	article:first-of-type {
+		border-width: 2px;
+		border-color: var(--ink);
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-top: 20px;
+		border-radius: 6px;
+	}
+	details,
+	details p,
+	small {
+		margin-top: 16px;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+		font-size: 16px;
+	}
+	small {
+		display: block;
+		color: var(--soft);
+	}
+	@media (max-width: 640px) {
+		article {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

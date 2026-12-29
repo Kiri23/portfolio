@@ -1,71 +1,104 @@
 <script>
 	import { page } from '$app/state';
 	import { language } from '$lib/pages.js';
-
+	import Experiencia from '$lib/sections/Experiencia.svelte';
 	const es = language(page.url.pathname) === 'es';
-	const experience = [
-		{
-			company: 'Akcelita',
-			role: es ? 'Ingeniero de software' : 'Software Engineer',
-			years: es ? '2024 a 2026' : '2024 to 2026',
-			summary: es
-				? 'Desarrollé un servidor MCP que describe sus propias funciones y permite a los agentes de IA crear esquemas, formularios y flujos de trabajo en una plataforma de automatización empresarial.'
-				: 'Built a self-describing MCP server that lets AI agents create schemas, forms, and workflows on an enterprise automation platform.',
-		},
-		{
-			company: 'Company Sage',
-			role: es ? 'Ingeniero de software' : 'Software Engineer',
-			years: es ? '2023 a 2024' : '2023 to 2024',
-			summary: es
-				? 'Migré una plataforma de creación de empresas de Django y Vue a Nest y Next mientras los clientes seguían usándola.'
-				: 'Migrated a business-formation platform from Django and Vue to Nest and Next while customers kept using it.',
-		},
-		{
-			company: 'Optic Power (Snappt)',
-			role: es ? 'Ingeniero de software' : 'Software Engineer',
-			years: es ? '2019 a 2023' : '2019 to 2023',
-			summary: es
-				? 'Desarrollé funciones de detección de fraude que pasaron de cero a 2,500 usuarios diarios.'
-				: 'Built fraud-detection features that grew from zero to 2,500 daily users.',
-		},
-	];
 </script>
 
 <svelte:head>
-	<title>{es ? 'Perfil · Christian Nogueras' : 'Profile · Christian Nogueras'}</title>
+	<title>{es ? 'Perfil' : 'Profile'} · Christian Nogueras</title>
 	<meta
 		name="description"
 		content={es
-			? 'Perfil y experiencia de Christian Nogueras.'
-			: 'Profile and experience of Christian Nogueras.'}
+			? 'Soy Christian, programador en Puerto Rico. Trabajo en español e inglés.'
+			: 'I’m Christian, a software developer in Puerto Rico. I work in English and Spanish.'}
 	/>
 </svelte:head>
-
-<header class="page-intro">
-	<p class="eyebrow">{es ? 'Perfil' : 'Profile'}</p>
-	<h1 class="page-title">{es ? 'Seis años desarrollando software.' : 'Six years of shipping software.'}</h1>
-	<p class="lede">
-		{es
-			? 'En seis años he desarrollado sistemas de detección de fraude, plataformas de cumplimiento regulatorio y herramientas para automatizar procesos empresariales.'
-			: "I've shipped software for six years, from fraud detection at a startup to compliance platforms and enterprise workflow tools."}
-	</p>
-</header>
-
-<section class="section about-grid" aria-labelledby="experience-title">
-	<img
-		class="about-grid__image"
-		src="/img/christian-nogueras.jpg"
-		alt="Christian Nogueras"
-		width="960"
-		height="960"
-	/>
-	<div class="about-copy">
-		<h2 class="section-heading" id="experience-title">{es ? 'Experiencia' : 'Experience'}</h2>
-		{#each experience as job}
-			<p><strong>{job.company}</strong>, {job.role}, {job.years}. {job.summary}</p>
-		{/each}
-		<a class="kiri-btn kiri-btn--primario" href={es ? '/contacto' : '/contact'}>
-			{es ? 'Hablemos' : "Let's talk"}
-		</a>
+<section class="band bio">
+	<div class="in">
+		<img src="/img/christian-nogueras.jpg" alt="Christian Nogueras" width="960" height="960" />
+		<div>
+			<h1>{es ? 'Soy Christian Nogueras' : 'I’m Christian Nogueras'}</h1>
+			<p>
+				{es
+					? 'Soy programador en Puerto Rico y trabajo en español e inglés. He creado herramientas para organizar entregas, detectar documentos alterados y organizar solicitudes.'
+					: 'I’m a software developer in Puerto Rico. I work in English and Spanish. I’ve built tools to plan deliveries, spot altered documents and organize requests.'}
+			</p>
+			<p>
+				{es
+					? 'Si tu equipo pierde tiempo pasando información de un programa a otro, podemos ver juntos qué pasos se pueden automatizar.'
+					: 'If your team spends hours copying information between programs, we can look at which steps to automate together.'}
+			</p>
+			<div class="actions">
+				<a class="btn" href={es ? '/contacto' : '/contact'}>{es ? 'Hablemos' : 'Let’s talk'}</a><a
+					href="/resume.pdf"
+				>
+					{es ? 'Ver resumé' : 'View résumé'} ↗
+				</a>
+			</div>
+		</div>
 	</div>
 </section>
+<Experiencia />
+<section class="band">
+	<div class="in">
+		<h2>{es ? 'Dónde he trabajado' : 'Where I’ve worked'}</h2>
+		<article>
+			<h3>Akcelita · 2024–2026</h3>
+			<p>
+				{es
+					? 'Hice que un asistente de IA pudiera crear formularios y organizar los pasos de una solicitud dentro del sistema que ya usaba la empresa.'
+					: 'I helped an AI assistant create forms and set up the steps for handling a request inside the company’s existing software.'}
+			</p>
+		</article>
+		<article>
+			<h3>Company Sage · 2023–2024</h3>
+			<p>
+				{es
+					? 'Renové una plataforma para registrar empresas mientras los clientes seguían usándola.'
+					: 'I rebuilt a business registration platform while customers continued to use it.'}
+			</p>
+		</article>
+		<article>
+			<h3>Optic Power (Snappt) · 2019–2023</h3>
+			<p>
+				{es
+					? 'Desarrollé herramientas para detectar documentos alterados que llegaron a usar 2,500 personas al día.'
+					: 'I built tools for spotting altered documents that grew to 2,500 daily users.'}
+			</p>
+		</article>
+	</div>
+</section>
+
+<style>
+	.bio {
+		background: var(--steel);
+	}
+	.bio .in {
+		display: grid;
+		grid-template-columns: minmax(180px, 320px) 1fr;
+		align-items: center;
+		gap: 6vw;
+	}
+	img {
+		width: 100%;
+		height: auto;
+		border-radius: 6px;
+	}
+	p {
+		margin-top: 16px;
+	}
+	article {
+		margin-top: 28px;
+		padding-top: 20px;
+		border-top: 1px solid var(--soft);
+	}
+	@media (max-width: 700px) {
+		.bio .in {
+			grid-template-columns: 1fr;
+		}
+		img {
+			width: 150px;
+		}
+	}
+</style>

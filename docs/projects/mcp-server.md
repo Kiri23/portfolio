@@ -1,13 +1,13 @@
 ---
-name: "Self-describing MCP server"
-order: 1
-oneliner: "An MCP server that lets AI agents build on an enterprise workflow platform."
+name: "AI assistant for forms"
+order: 5
+oneliner: "A team can ask an AI assistant to create a form and decide who reviews each request, all inside the software they already use."
 stack: [C#, .NET, MCP, Python, Playwright]
 code: private
 note: "Built at Akcelita. Public demo coming."
 es:
-  name: Servidor MCP autodescriptivo
-  oneliner: Un servidor MCP que permite a los agentes de IA crear soluciones en una plataforma empresarial de automatización.
+  name: Asistente para formularios
+  oneliner: "Un equipo puede pedirle a un asistente de IA que cree un formulario y defina quién revisa cada solicitud dentro del programa que ya usa."
   note: Lo desarrollé en Akcelita. Próximamente habrá una demo pública.
 ---
 

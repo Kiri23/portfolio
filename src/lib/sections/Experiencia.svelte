@@ -36,8 +36,8 @@
 		</div>
 		<p>
 			{es
-				? 'He trabajado en detección de documentos fraudulentos, cumplimiento regulatorio y procesamiento de millones de récords. Uso React, Node.js, Python, PostgreSQL y AWS. Trabajo en español e inglés.'
-				: 'I’ve worked on document fraud detection, regulatory compliance and processing millions of records. I use React, Node.js, Python, PostgreSQL and AWS. I work in English and Spanish.'}
+				? 'He ayudado a empresas a revisar millones de récords y a comprobar que cumplen con los requisitos que les aplican.'
+				: 'I’ve helped companies process millions of records and check that they meet regulatory requirements.'}
 		</p>
 	</div>
 </section>
@@ -55,7 +55,7 @@
 	}
 	.nums b {
 		display: block;
-		font: 600 clamp(44px, 7vw, 68px)/1 var(--kiri-ui);
+		font: 600 clamp(44px, 7vw, 68px)/1 var(--heading);
 		margin-bottom: 10px;
 	}
 	.exp p {

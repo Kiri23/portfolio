@@ -5,13 +5,6 @@
 	const es = language(page.url.pathname) === 'es';
 </script>
 
-<nav aria-label={es ? 'Secciones' : 'Sections'}>
-	<a href="#servicios">{es ? 'Servicios' : 'Services'}</a><a href="#ejemplo">
-		{es ? 'Ejemplo' : 'Example'}
-	</a><a href="#experiencia">{es ? 'Experiencia' : 'Experience'}</a><a href="#contacto">
-		{es ? 'Contacto' : 'Contact'}
-	</a>
-</nav>
 <section class="band intro">
 	<div class="in">
 		<div>
@@ -21,7 +14,12 @@
 					? 'Soy Christian, programador en Puerto Rico. Creo automatizaciones con AI, páginas web y sistemas a la medida para que tu equipo deje de copiar, pegar y repetir.'
 					: 'I’m Christian, a software developer in Puerto Rico. I build AI automations, websites and custom software so your team can stop copying and pasting the same information over and over.'}
 			</p>
-			<a class="btn" href="#contacto">{es ? 'Cuéntame qué necesitas' : 'Tell me what you need'}</a>
+			<div class="actions">
+				<a class="btn" href={es ? '/contacto' : '/contact'}>
+					{es ? 'Cuéntame qué necesitas' : 'Tell me what you need'}
+				</a>
+				<a href={es ? '/servicios' : '/services'}>{es ? 'Ver servicios' : 'View services'} →</a>
+			</div>
 		</div>
 		<div>
 			<svg
@@ -90,17 +88,6 @@
 </section>
 
 <style>
-	nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 24px;
-	}
-	nav a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		font-size: 15px;
-	}
 	.intro {
 		background: var(--steel);
 		padding-top: clamp(20px, 4vw, 48px);
@@ -112,7 +99,7 @@
 		align-items: center;
 	}
 	.intro p {
-		margin: 18px 0 26px;
+		margin: 18px 0 0;
 		font-size: 18px;
 	}
 	.intro svg {
@@ -127,6 +114,6 @@
 		color: var(--soft);
 	}
 	svg text {
-		font-family: var(--kiri-ui);
+		font-family: Inter, system-ui, sans-serif;
 	}
 </style>
