@@ -8,6 +8,7 @@
 	text-decoration-color: #bcf2d6;
 }
 .mobile-nav.portada a[aria-current] { border-color: #116047; }
+:root[data-kiri='oscuro'] .mobile-nav.portada a[aria-current] { border-color: #bcf2d6; }
 .inicio {
 	--papel: #fffcf6;
 	--texto: #192324;
@@ -79,6 +80,7 @@
 	height: 100%;
 	object-fit: cover;
 	object-position: 50% 12%;
+	-webkit-mask-image: linear-gradient(90deg, transparent, black 38%, black 87%, transparent);
 	mask-image: linear-gradient(90deg, transparent, black 38%, black 87%, transparent);
 	z-index: -1;
 }
@@ -188,6 +190,7 @@
 		object-fit: cover;
 		background: #606566;
 		object-position: 50% 12%;
+		-webkit-mask-image: linear-gradient(black 66%, transparent);
 		mask-image: linear-gradient(black 66%, transparent);
 	}
 	.inicio h1 {

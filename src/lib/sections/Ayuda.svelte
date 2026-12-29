@@ -1,5 +1,4 @@
 <script>
-	import { email } from '$lib/pages.js';
 	let { es } = $props();
 </script>
 
@@ -14,7 +13,7 @@
 			<p>{es
 				? 'Una opción sería crear una página donde el cliente llene el pedido. Los datos llegarían a tu hoja y tú decidirías cuándo confirmar la orden.'
 				: 'One option is a page where customers place their orders. The details would go straight into your spreadsheet. You’d still decide when to confirm each order.'}</p>
-			<a class="mas" href="mailto:{email}">{es ? 'Háblame de tu caso' : 'Tell me about your process'} ↗</a>
+			<a class="mas" href="#contacto">{es ? 'Háblame de tu caso' : 'Tell me about your process'} ↓</a>
 		</div>
 	</div>
 </section>

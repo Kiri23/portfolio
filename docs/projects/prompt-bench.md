@@ -1,6 +1,6 @@
 ---
 name: "prompt-bench"
-order: 5
+order: 6
 home_title: Check whether an AI got better
 oneliner: When I change an assistant’s instructions, I use the same examples to compare its answers and see which mistakes it still makes.
 code: https://github.com/Kiri23/prompt-bench
