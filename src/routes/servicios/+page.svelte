@@ -1,4 +1,6 @@
 <script>
+	import { page } from '$app/state';
+	import { language } from '$lib/pages.js';
 	import Presentacion from './Presentacion.svelte';
 	import Servicios from './Servicios.svelte';
 	import Ejemplo from './Ejemplo.svelte';
@@ -6,17 +8,25 @@
 	import Proceso from './Proceso.svelte';
 	import Contacto from './Contacto.svelte';
 	import copyScript from './copy.js?url';
+
+	const es = language(page.url.pathname) === 'es';
 </script>
 
 <svelte:head>
-	<title>Servicios de software en Puerto Rico · Christian Nogueras</title>
+	<title
+		>{es
+			? 'Servicios de software en Puerto Rico · Christian Nogueras'
+			: 'Software services in Puerto Rico · Christian Nogueras'}</title
+	>
 	<meta
 		name="description"
-		content="Automatizaciones con AI, asistentes, páginas web y sistemas a la medida para negocios en Puerto Rico."
+		content={es
+			? 'Automatizaciones con AI, asistentes, páginas web y sistemas a la medida para negocios en Puerto Rico.'
+			: 'AI automation, assistants, websites and custom software for businesses in Puerto Rico.'}
 	/>
 	<script src={copyScript} defer></script>
 </svelte:head>
-<div class="software" lang="es">
+<div class="software">
 	<Presentacion />
 	<Servicios />
 	<Ejemplo />

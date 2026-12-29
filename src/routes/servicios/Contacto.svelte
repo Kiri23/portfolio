@@ -1,16 +1,28 @@
+<script>
+	import { page } from '$app/state';
+	import { language } from '$lib/pages.js';
+
+	const es = language(page.url.pathname) === 'es';
+</script>
+
 <section class="band con" id="contacto">
 	<div class="in">
-		<h2>¿Qué tarea te gustaría quitarte de encima?</h2>
-		<p>Escríbeme con una descripción corta de tu negocio y lo que necesitas.</p>
+		<h2>
+			{es ? '¿Qué tarea te gustaría quitarte de encima?' : 'What task would you like to take off your plate?'}
+		</h2>
+		<p>
+			{es
+				? 'Escríbeme con una descripción corta de tu negocio y lo que necesitas.'
+				: 'Send me a short description of your business and what you need.'}
+		</p>
 		<a class="mail" id="mail" href="mailto:christian_nogueras94@hotmail.com">
 			christian_nogueras94@hotmail.com
 		</a>
 		<div class="row">
-			<button class="btn" id="copy" hidden type="button" aria-live="polite">Copiar email</button><a
-				class="btn alt"
-				href="https://www.linkedin.com/in/christian-nogueras"
-			>
-				Ver LinkedIn
+			<button class="btn" id="copy" hidden type="button" aria-live="polite">
+				{es ? 'Copiar email' : 'Copy email'}
+			</button><a class="btn alt" href="https://www.linkedin.com/in/christian-nogueras">
+				{es ? 'Ver LinkedIn' : 'View LinkedIn'}
 			</a>
 		</div>
 	</div>

@@ -5,6 +5,10 @@ oneliner: "An MCP server that lets AI agents build on an enterprise workflow pla
 stack: [C#, .NET, MCP, Python, Playwright]
 code: private
 note: "Built at Akcelita. Public demo coming."
+es:
+  name: Servidor MCP autodescriptivo
+  oneliner: Un servidor MCP que permite a los agentes de IA crear soluciones en una plataforma empresarial de automatización.
+  note: Lo desarrollé en Akcelita. Próximamente habrá una demo pública.
 ---
 
 ## Problem
@@ -18,3 +22,15 @@ A fixed set of generic verbs plus one introspection call over a declarative regi
 ## The hard part
 
 Keeping the tool surface fixed while the platform grows. Adding a capability can't mean adding a tool.
+
+## Problema
+
+Cada función nueva de la plataforma exigía escribir otra herramienta a mano. Los agentes solo conocían las que se les entregaban.
+
+## Solución
+
+Creé un conjunto fijo de operaciones y una consulta que permite al agente descubrir qué ofrece la plataforma y combinar sus funciones. Para comparar instrucciones, construí un banco de pruebas. Un agente aislado ejecuta la misma tarea con cada versión, un evaluador determinista califica el resultado y una tabla muestra cuál ganó. Hice más de 30 experimentos.
+
+## Reto
+
+Mantener el mismo conjunto de herramientas mientras crece la plataforma, sin tener que añadir una por cada función nueva.

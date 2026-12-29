@@ -1,58 +1,100 @@
+<script>
+	import { page } from '$app/state';
+	import { language } from '$lib/pages.js';
+
+	const es = language(page.url.pathname) === 'es';
+</script>
+
 <section class="band sol" id="ejemplo">
 	<div class="in">
-		<h2>Ejemplo: leads para una compañía de sistemas solares</h2>
+		<h2>
+			{es
+				? 'Ejemplo: leads para una compañía de sistemas solares'
+				: 'How a solar company can follow up on leads'}
+		</h2>
 		<p class="lead">
-			Una persona pide información por un anuncio. En vez de esperar a que alguien la llame, el sistema le
-			contesta, hace las preguntas básicas y le pasa al vendedor un lead organizado.
+			{es
+				? 'Una persona pide información por un anuncio. En vez de esperar a que alguien la llame, el sistema le contesta, hace las preguntas básicas y le pasa al vendedor un lead organizado.'
+				: 'Someone requests information through an ad. Instead of waiting for a call, they get an immediate reply. The system asks a few questions and sends the sales rep a lead summary.'}
 		</p>
 		<div class="duo">
 			<div class="chat">
-				<p class="me">Hola, quiero información de placas</p>
-				<p>¡Hola! Soy el asistente virtual. ¿La casa es propia y en qué pueblo está?</p>
-				<p class="me">Sí, es mía. En Bayamón</p>
-				<p>Gracias. ¿Cuánto pagas de luz al mes, más o menos, y te interesa batería?</p>
-				<p class="me">Como $220, y sí, con batería</p>
-				<p>Perfecto. ¿Prefieres la visita el martes a las 10:00 o el jueves a las 3:00?</p>
-				<p class="me">El jueves</p>
+				<p class="me">
+					{es ? 'Hola, quiero información de placas' : 'Hi, I’d like to know more about solar panels'}
+				</p>
+				<p>
+					{es
+						? '¡Hola! Soy el asistente virtual. ¿La casa es propia y en qué pueblo está?'
+						: 'Hi! I’m the virtual assistant. Do you own the house, and what town is it in?'}
+				</p>
+				<p class="me">{es ? 'Sí, es mía. En Bayamón' : 'Yes, I own it. It’s in Bayamón'}</p>
+				<p>
+					{es
+						? 'Gracias. ¿Cuánto pagas de luz al mes, más o menos, y te interesa batería?'
+						: 'Thanks. About how much do you pay for electricity each month? Are you interested in a battery?'}
+				</p>
+				<p class="me">{es ? 'Como $220, y sí, con batería' : 'About $220, and yes, I’d like a battery'}</p>
+				<p>
+					{es
+						? 'Perfecto. ¿Prefieres la visita el martes a las 10:00 o el jueves a las 3:00?'
+						: 'Great. Would you prefer a visit on Tuesday at 10 a.m. or Thursday at 3 p.m.?'}
+				</p>
+				<p class="me">{es ? 'El jueves' : 'Thursday'}</p>
 			</div>
 			<div class="ficha">
-				<h3>Lo que recibe el vendedor</h3>
-				<strong>Prioridad alta</strong>
+				<h3>{es ? 'Lo que recibe el vendedor' : 'What the sales rep receives'}</h3>
+				<strong>{es ? 'Prioridad alta' : 'High priority'}</strong>
 				<dl>
 					<div>
-						<dt>Casa propia</dt>
-						<dd>Sí</dd>
+						<dt>{es ? 'Casa propia' : 'Homeowner'}</dt>
+						<dd>{es ? 'Sí' : 'Yes'}</dd>
 					</div>
 					<div>
-						<dt>Pueblo</dt>
+						<dt>{es ? 'Pueblo' : 'Town'}</dt>
 						<dd>Bayamón</dd>
 					</div>
 					<div>
-						<dt>Factura de luz</dt>
-						<dd>$220 al mes</dd>
+						<dt>{es ? 'Factura de luz' : 'Electric bill'}</dt>
+						<dd>{es ? '$220 al mes' : '$220 a month'}</dd>
 					</div>
 					<div>
-						<dt>Batería</dt>
-						<dd>Le interesa</dd>
+						<dt>{es ? 'Batería' : 'Battery'}</dt>
+						<dd>{es ? 'Le interesa' : 'Interested'}</dd>
 					</div>
 					<div>
-						<dt>Origen</dt>
-						<dd>Anuncio de Facebook</dd>
+						<dt>{es ? 'Origen' : 'Source'}</dt>
+						<dd>{es ? 'Anuncio de Facebook' : 'Facebook ad'}</dd>
 					</div>
 					<div>
-						<dt>Próximo paso</dt>
-						<dd>Visita, jueves 3:00</dd>
+						<dt>{es ? 'Próximo paso' : 'Next step'}</dt>
+						<dd>{es ? 'Visita, jueves 3:00' : 'Visit on Thursday at 3 p.m.'}</dd>
 					</div>
 				</dl>
 			</div>
 		</div>
-		<small>Conversación y datos de muestra.</small>
-		<h3 class="t">Qué más puede hacer el sistema</h3>
+		<small>{es ? 'Conversación y datos de muestra.' : 'Sample conversation and data.'}</small>
+		<h3 class="t">{es ? 'Qué más puede hacer el sistema' : 'What else the system can do'}</h3>
 		<ul>
-			<li>Reunir en un solo lugar los leads de Facebook, Instagram, WhatsApp y la página web.</li>
-			<li>Eliminar duplicados y asignar cada lead al vendedor de su zona.</li>
-			<li>Dar seguimiento a quien no contestó o recibió una cotización.</li>
-			<li>Mostrar qué anuncios traen ventas, no solo mensajes.</li>
+			<li>
+				{es
+					? 'Reunir en un solo lugar los leads de Facebook, Instagram, WhatsApp y la página web.'
+					: 'Bring leads from Facebook, Instagram, WhatsApp and your website together in one place.'}
+			</li>
+			<li>
+				{es
+					? 'Eliminar duplicados y asignar cada lead al vendedor de su zona.'
+					: 'Remove duplicates and assign each lead to the local sales rep.'}
+			</li>
+			<li>
+				{es
+					? 'Dar seguimiento a quien no contestó o recibió una cotización.'
+					: 'Follow up with people who haven’t replied or have received a quote.'}
+			</li>
+			<li>
+				{es
+					? 'Mostrar qué anuncios traen ventas, no solo mensajes.'
+					: 'Show which ads lead to sales and which only generate messages.'}
+			</li>
 		</ul>
 	</div>
 </section>

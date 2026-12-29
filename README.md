@@ -2,7 +2,9 @@
 
 Portafolio personal de Christian Nogueras, construido con SvelteKit y `adapter-static`: el build genera HTML estático, sin JavaScript de framework en el navegador.
 
-El texto vive en `docs/copy.md`. Los proyectos de Work son un `.md` cada uno en `docs/projects/`: agregar un archivo basta para que salga en la página.
+Cada página tiene dos rutas estáticas, una por idioma. Las parejas están en `src/lib/pages.js`. El selector conserva la sección activa. El texto vive en los componentes de Svelte.
+
+Cada proyecto de `docs/projects/` comparte enlaces, imagen y tecnologías. Añade la traducción de los metadatos en `es` y los apartados «Problema», «Solución» y «Reto» junto a sus versiones en inglés.
 
 La interfaz usa los tokens y componentes de [Kiri Design System](https://design.kiri231.com/) y ofrece modos claro y oscuro.
 

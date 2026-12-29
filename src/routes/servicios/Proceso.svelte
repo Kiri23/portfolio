@@ -1,22 +1,45 @@
+<script>
+	import { page } from '$app/state';
+	import { language } from '$lib/pages.js';
+
+	const es = language(page.url.pathname) === 'es';
+</script>
+
 <section class="band">
 	<div class="in">
-		<h2>Cómo trabajamos</h2>
+		<h2>{es ? 'Cómo trabajamos' : 'How we work together'}</h2>
 		<ol>
 			<li>
-				<h3>Hablamos</h3>
-				<p>Me explicas qué te quita tiempo o qué quieres crear.</p>
+				<h3>{es ? 'Hablamos' : 'We talk'}</h3>
+				<p>
+					{es
+						? 'Me explicas qué te quita tiempo o qué quieres crear.'
+						: 'Tell me what’s taking up your time or what you’d like to build.'}
+				</p>
 			</li>
 			<li>
-				<h3>Recibes una propuesta</h3>
-				<p>Te digo qué incluye, cuánto cuesta y cuánto toma antes de empezar.</p>
+				<h3>{es ? 'Recibes una propuesta' : 'You get a proposal'}</h3>
+				<p>
+					{es
+						? 'Te digo qué incluye, cuánto cuesta y cuánto toma antes de empezar.'
+						: 'Before we start, I explain what’s included, how much it costs and how long it will take.'}
+				</p>
 			</li>
 			<li>
-				<h3>Ves avances</h3>
-				<p>Pruebas el proyecto mientras lo construyo y pides ajustes a tiempo.</p>
+				<h3>{es ? 'Ves avances' : 'You see progress'}</h3>
+				<p>
+					{es
+						? 'Pruebas el proyecto mientras lo construyo y pides ajustes a tiempo.'
+						: 'Try out the project as I build it and ask for changes along the way.'}
+				</p>
 			</li>
 			<li>
-				<h3>Lo ponemos a correr</h3>
-				<p>Te enseño a usarlo y te entrego las instrucciones.</p>
+				<h3>{es ? 'Lo ponemos a correr' : 'We go live'}</h3>
+				<p>
+					{es
+						? 'Te enseño a usarlo y te entrego las instrucciones.'
+						: 'I show you how to use it and give you written instructions.'}
+				</p>
 			</li>
 		</ol>
 	</div>

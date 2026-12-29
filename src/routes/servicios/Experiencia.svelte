@@ -1,23 +1,43 @@
+<script>
+	import { page } from '$app/state';
+	import { language } from '$lib/pages.js';
+
+	const es = language(page.url.pathname) === 'es';
+</script>
+
 <section class="band exp" id="experiencia">
 	<div class="in">
-		<h2>Experiencia en sistemas que se usan de verdad</h2>
+		<h2>{es ? 'Experiencia en sistemas que se usan de verdad' : 'Experience building systems people use'}</h2>
 		<div class="nums">
 			<div>
 				<b>5+</b>
-				<p>años como ingeniero de software, incluyendo cuatro de trabajo remoto</p>
+				<p>
+					{es
+						? 'años como ingeniero de software, incluyendo cuatro de trabajo remoto'
+						: 'years as a software engineer, including four years of remote work'}
+				</p>
 			</div>
 			<div>
 				<b>1M+</b>
-				<p>documentos procesados con el análisis de PDF que optimicé en Optic Power</p>
+				<p>
+					{es
+						? 'documentos procesados con el análisis de PDF que optimicé en Optic Power'
+						: 'documents processed with the PDF analysis software I optimized at Optic Power'}
+				</p>
 			</div>
 			<div>
 				<b>50%</b>
-				<p>menos costos operacionales tras una migración a la nube en la que trabajé</p>
+				<p>
+					{es
+						? 'menos costos operacionales tras una migración a la nube en la que trabajé'
+						: 'lower operating costs after a cloud migration I worked on'}
+				</p>
 			</div>
 		</div>
 		<p>
-			He trabajado en detección de documentos fraudulentos, cumplimiento regulatorio y procesamiento de
-			millones de récords. Uso React, Node.js, Python, PostgreSQL y AWS. Trabajo en español e inglés.
+			{es
+				? 'He trabajado en detección de documentos fraudulentos, cumplimiento regulatorio y procesamiento de millones de récords. Uso React, Node.js, Python, PostgreSQL y AWS. Trabajo en español e inglés.'
+				: 'I’ve worked on document fraud detection, regulatory compliance and processing millions of records. I use React, Node.js, Python, PostgreSQL and AWS. I work in English and Spanish.'}
 		</p>
 	</div>
 </section>

@@ -29,10 +29,12 @@ function slugFromPath(path) {
 	return fileName.replace(/\.md$/, '');
 }
 
-export function loadProjects() {
+export function loadProjects(lang = 'en') {
+	const es = lang === 'es';
 	const projects = [];
 	for (const [path, text] of Object.entries(files)) {
-		const { data, body } = splitFrontmatter(text);
+		const { data: original, body } = splitFrontmatter(text);
+		const data = es ? { ...original, ...original.es } : original;
 		const sections = readSections(body);
 		projects.push({
 			slug: slugFromPath(path),
@@ -45,9 +47,9 @@ export function loadProjects() {
 			note: data.note,
 			image: data.image,
 			imageAlt: data.image_alt,
-			problem: sections['Problem'] ?? [],
-			built: sections['What I built'] ?? [],
-			hardPart: sections['The hard part'] ?? []
+			problem: sections[es ? 'Problema' : 'Problem'] ?? [],
+			built: sections[es ? 'Solución' : 'What I built'] ?? [],
+			hardPart: sections[es ? 'Reto' : 'The hard part'] ?? []
 		});
 	}
 	projects.sort((a, b) => a.order - b.order);
