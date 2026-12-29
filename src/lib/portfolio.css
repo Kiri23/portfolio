@@ -4,10 +4,7 @@
 	color-scheme: light;
 	--bg: #fff;
 	--ink: #0c0e10;
-	--steel: #d5dbe0;
 	--soft: #4a535b;
-	--card: #fff;
-	--red: #d9200f;
 	--heading: 'Inter Tight', Inter, system-ui, sans-serif;
 	--gutter: max(5vw, 16px);
 }
@@ -15,9 +12,7 @@
 	color-scheme: dark;
 	--bg: #16191c;
 	--ink: #f1f3f4;
-	--steel: #262c31;
 	--soft: #b4bdc4;
-	--card: #363e45;
 }
 * {
 	box-sizing: border-box;
@@ -74,35 +69,11 @@ button {
 	outline: 3px solid currentColor;
 	outline-offset: 4px;
 }
-.band {
-	padding: clamp(40px, 6vw, 76px) var(--gutter);
-}
 .in,
 .site-header__inner,
 .site-footer {
 	max-width: 1180px;
 	margin: auto;
-}
-.btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 48px;
-	padding: 10px 22px;
-	border: 0;
-	border-radius: 4px;
-	background: var(--red);
-	color: #fff;
-	font-size: 16px;
-	font-weight: 600;
-	text-decoration: none;
-	cursor: pointer;
-}
-.btn:hover {
-	background: #b9190c;
-}
-.btn:focus-visible {
-	outline-color: var(--ink);
 }
 .site-header {
 	position: sticky;

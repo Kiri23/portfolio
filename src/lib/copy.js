@@ -8,10 +8,10 @@ let reset;
 button.addEventListener('click', async () => {
 	try {
 		await navigator.clipboard.writeText(mail.textContent.trim());
-		button.textContent = es ? 'Email copiado' : 'Email copied';
+		button.textContent = es ? 'Dirección copiada' : 'Address copied';
 	} catch {
 		window.getSelection().selectAllChildren(mail);
-		button.textContent = es ? 'Email seleccionado' : 'Email selected';
+		button.textContent = es ? 'Dirección seleccionada' : 'Address selected';
 	}
 	clearTimeout(reset);
 	reset = setTimeout(() => {

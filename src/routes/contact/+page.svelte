@@ -3,7 +3,9 @@
 	import { language } from '$lib/pages.js';
 	import Contacto from '$lib/sections/Contacto.svelte';
 	import Proceso from '$lib/sections/Proceso.svelte';
+	import Referencias from '$lib/sections/Referencias.svelte';
 	import copyScript from '$lib/copy.js?url';
+	import '$lib/interior.css';
 	const es = language(page.url.pathname) === 'es';
 </script>
 
@@ -12,10 +14,14 @@
 	<meta
 		name="description"
 		content={es
-			? 'Cuéntame qué necesita tu negocio y te explico cómo podemos trabajar juntos.'
-			: 'Tell me what your business needs and I’ll explain how we can work together.'}
+			? 'Escríbeme sobre un proyecto para tu negocio o una oportunidad de empleo, en español o en inglés.'
+			: 'Write to me about a project for your business or a job opportunity, in English or Spanish.'}
 	/>
 	<script src={copyScript} defer></script>
 </svelte:head>
-<Contacto />
-<Proceso />
+
+<div class="interior contacto">
+	<Contacto {es} />
+	<Proceso {es} />
+	<Referencias {es} />
+</div>
