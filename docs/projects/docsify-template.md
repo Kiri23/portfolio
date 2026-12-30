@@ -6,16 +6,16 @@ draft: true
 demo: https://doctemplate.kiri231.com/
 code: https://github.com/Kiri23/DocsifyTemplate
 stack: [JavaScript, Docsify, Preact]
-title: "Turning plain notes into docs you can try"
-summary: "A table that compares options just sits on the page. I built a template that turns a folder of documents into a website, where that same table becomes a selector: you pick an option and see what gets in and what stays out."
-image_alt: "A documentation page with three buttons: clean, hermetic and none. With clean selected, five items stay on your machine and two reach the run."
-caption: "The option-picker page on the project site"
+title: "Turn a comparison table into an interactive guide"
+summary: "When a table has six rows and three options, it takes a few trips across the page to see what changes. I built a template that lets readers pick an option and see what it includes. The author only has to maintain one table."
+image_alt: "The clean option is selected. The diagram shows which settings stay on the computer and which ones the test uses."
+caption: "The same test with three settings to choose from"
 note: "Open the same page on GitHub and it is still a plain table."
 es:
-  title: "Convertir notas en documentación que se puede probar"
-  summary: "Una tabla que compara opciones se queda quieta en la página. Creé una plantilla que convierte una carpeta de documentos en un sitio web, donde esa misma tabla se vuelve un selector: eliges una opción y ves qué entra y qué se queda afuera."
-  image_alt: "Página de documentación con tres botones: clean, hermetic y none. Con clean elegido, cinco piezas se quedan en tu máquina y dos llegan a la corrida."
-  caption: "La página del option-picker en el sitio del proyecto"
+  title: "Convertir una tabla en una guía interactiva"
+  summary: "Para comparar tres opciones en una tabla de seis filas, tienes que ir de una columna a otra. Creé una plantilla que te deja elegir una opción y ver qué incluye. Quien escribe la guía solo tiene que mantener una tabla."
+  image_alt: "Con la opción clean seleccionada, el diagrama muestra qué ajustes se quedan en la computadora y cuáles usa la prueba."
+  caption: "Tres formas de configurar la misma prueba"
   note: "Si abres la misma página en GitHub, sigue siendo una tabla normal."
 ---
 
